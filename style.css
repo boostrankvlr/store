@@ -2217,3 +2217,31 @@ body.welcome-open {
     }
 
 }
+
+/* =========================================
+   ปุ่มตอบสนองการสัมผัสบนมือถือ
+========================================== */
+
+.welcome-enter,
+.welcome-copy {
+
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+
+}
+
+
+/* เอฟเฟกต์ตอบสนองทันทีเมื่อกด */
+
+.welcome-enter:active {
+
+    transform: scale(0.97);
+
+    filter: brightness(1.2);
+
+}
