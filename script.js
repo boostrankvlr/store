@@ -582,10 +582,45 @@ function calculatePrice() {
 
     // แสดงราคารวม
 
-    totalPrice.textContent =
-        requiresQuote
-        ? "สอบถามราคา"
-        : formatPrice(total);
+
+// =======================================
+// คำนวณค่าบริการงานเร่ง +20%
+// =======================================
+
+const isUrgent =
+    document.getElementById("urgent-service").checked;
+
+// อัตราค่าบริการงานเร่ง 20%
+
+const urgentRate = 0.20;
+
+// คำนวณค่าบริการงานเร่ง
+
+const urgentFee = isUrgent
+    ? Math.round(total * urgentRate * 100) / 100
+    : 0;
+
+// รวมราคาบูสและค่าบริการงานเร่ง
+
+const finalTotal = total + urgentFee;
+
+// แสดงรายละเอียดค่าบริการ
+
+document.getElementById("urgent-fee-row")
+    .hidden = !isUrgent;
+
+document.getElementById("urgent-fee")
+    .textContent = requiresQuote
+        ? "สอบถามร้าน"
+        : "+" + formatPrice(urgentFee);
+
+// แสดงราคาสุดท้าย
+
+totalPrice.textContent =
+    requiresQuote
+    ? "สอบถามราคา"
+    : formatPrice(finalTotal);
+
 
 
     // แสดงข้อความส่วนลดเมื่อเกิน 4 ขั้น
@@ -667,3 +702,13 @@ function initialize() {
 }
 
 initialize();
+
+// ค่าบริการงานเร่ง 20%
+
+const urgentService =
+    document.getElementById("urgent-service");
+
+urgentService.addEventListener(
+    "change",
+    calculatePrice
+);
