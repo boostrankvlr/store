@@ -1799,3 +1799,85 @@ body.welcome-open {
     }
 
 }
+
+
+/* =========================================
+   BROWSER CLICKABLE BUTTONS
+========================================== */
+
+.browser-link {
+
+    text-decoration: none;
+
+    color: inherit;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        border-color 0.2s;
+
+}
+
+
+.browser-open-text {
+
+    font-size: 11px;
+
+    color: #e2b4ff;
+
+    margin-top: 5px;
+
+}
+
+
+/* เอฟเฟกต์เมื่อชี้ */
+
+.browser-link:hover {
+
+    transform: translateY(-3px);
+
+    border-color: #efc0ff;
+
+    box-shadow:
+        0 0 15px #b52bff60,
+        inset 0 0 15px #b52bff15;
+
+}
+
+
+/* เอฟเฟกต์เมื่อกด */
+
+.browser-link:active {
+
+    transform: scale(0.96);
+
+}
+
+
+.browser-link:focus-visible {
+
+    outline: 2px solid #ecc7ff;
+
+    outline-offset: 3px;
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .browser-link {
+
+        transition: none;
+
+    }
+
+    .browser-link:hover,
+    .browser-link:active {
+
+        transform: none;
+
+    }
+
+}
