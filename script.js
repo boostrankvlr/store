@@ -1558,6 +1558,25 @@ initialize();
 
     enterButton.addEventListener("click", function () {
 
+// =========================================
+// เอฟเฟกต์ก่อนปิด Welcome Popup
+// =========================================
+
+function closeWelcomeAnimated() {
+
+    // ป้องกันการกดซ้ำระหว่างแสดงเอฟเฟกต์
+
+    if (popup.classList.contains("welcome-closing")) {
+
+        return;
+
+    }
+
+
+    // ฟังก์ชันปิด Popup
+
+    function closePopup() {
+
         if (typeof popup.close === "function") {
 
             popup.close();
@@ -1567,6 +1586,101 @@ initialize();
             popup.removeAttribute("open");
 
         }
+
+        popup.classList.remove("welcome-closing");
+
+        finishWelcome();
+
+    }
+
+
+    // หากผู้ใช้ตั้งค่าลดการเคลื่อนไหว
+
+    if (
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
+
+        closePopup();
+
+        return;
+
+    }
+
+
+    // เริ่มเอฟเฟกต์ปิด
+
+    popup.classList.add("welcome-closing");
+
+
+    let finished = false;
+
+
+    function finishAnimation(event) {
+
+        if (
+            event &&
+            (
+                event.target !== popup ||
+                event.animationName !== "mysticPopupExit"
+            )
+        ) {
+
+            return;
+
+        }
+
+        if (finished) return;
+
+        finished = true;
+
+        popup.removeEventListener(
+            "animationend",
+            finishAnimation
+        );
+
+        closePopup();
+
+    }
+
+
+    // ปิด Popup หลังเอฟเฟกต์จบ
+
+    popup.addEventListener(
+        "animationend",
+        finishAnimation
+    );
+
+
+    // ระบบสำรองกรณีเบราว์เซอร์ไม่เล่นเอฟเฟกต์
+
+    setTimeout(function () {
+
+        finishAnimation();
+
+    }, 550);
+
+}
+
+
+// ปุ่มเข้าสู่หน้าคำนวณราคา
+
+enterButton.addEventListener(
+    "click",
+    closeWelcomeAnimated
+);
+
+
+// รองรับการกด Escape
+
+popup.addEventListener("cancel", function (event) {
+
+    event.preventDefault();
+
+    closeWelcomeAnimated();
+
+});
 
         finishWelcome();
 
