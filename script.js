@@ -85,8 +85,8 @@ const settings = {
 
     // ข้อความโปรโมชั่น
 
-    discountMessage:
-        "ยิ่งบูสเยอะ ยิ่งคุ้ม",
+discountMessage:
+    "ยิ่งบูสเยอะ",
 
     // เงื่อนไขการให้บริการ
 
