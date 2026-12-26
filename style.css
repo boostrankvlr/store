@@ -1847,3 +1847,153 @@ footer {
 }
 
 
+/* ===================================
+   เอฟเฟกต์เฉพาะแรงค์ปัจจุบัน
+=================================== */
+
+/* ปิดเอฟเฟกต์ใหญ่เฉพาะฝั่งปัจจุบัน */
+
+#current-card .rank-burst {
+    display: none;
+}
+
+
+/* แสงเรืองตอนเปลี่ยนแรงค์ */
+
+#current-card.soft-glow,
+#current-card.power-up {
+
+    animation: currentGlow 1.2s ease-out;
+
+}
+
+@keyframes currentGlow {
+
+    0%, 100% {
+
+        box-shadow: 0 0 12px
+            color-mix(
+                in srgb,
+                var(--rank-color) 20%,
+                transparent
+            );
+
+    }
+
+    35% {
+
+        box-shadow:
+            0 0 24px var(--rank-color),
+            inset 0 0 12px
+            color-mix(
+                in srgb,
+                var(--rank-color) 25%,
+                transparent
+            );
+
+    }
+
+}
+
+
+/* ประกายดาวรอบรูปแรงค์ */
+
+#current-card::before,
+#current-card::after {
+
+    position: absolute;
+
+    font-size: 24px;
+
+    color: var(--rank-color);
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 15px var(--rank-color);
+
+    opacity: 0;
+    z-index: 6;
+
+    pointer-events: none;
+
+}
+
+#current-card::before {
+
+    content: "✦";
+
+    top: 25%;
+    left: 16%;
+
+}
+
+#current-card::after {
+
+    content: "✧";
+
+    top: 55%;
+    right: 16%;
+
+}
+
+
+/* เล่นประกายเฉพาะตอนเปลี่ยนแรงค์ */
+
+#current-card.soft-glow::before,
+#current-card.power-up::before {
+
+    animation: currentSparkle 1.1s ease-out both;
+
+}
+
+#current-card.soft-glow::after,
+#current-card.power-up::after {
+
+    animation: currentSparkle 1.1s ease-out both;
+
+    animation-delay: 0.1s;
+
+}
+
+@keyframes currentSparkle {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    35% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+    65% {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #current-card.soft-glow,
+    #current-card.power-up {
+
+        animation: none;
+
+    }
+
+    #current-card::before,
+    #current-card::after {
+
+        display: none;
+
+    }
+
+}
+
