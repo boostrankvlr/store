@@ -1605,3 +1605,88 @@ initialize();
     });
 
 })();
+
+
+// =========================================
+// OPEN BROWSER SYSTEM
+// เปิดเว็บไซต์ผ่าน Google Chrome
+// =========================================
+
+(function () {
+
+    const chromeButton =
+        document.getElementById("open-chrome");
+
+    if (!chromeButton) return;
+
+
+    const shopURL =
+        "https://boostrankvlr.github.io/store/";
+
+    const userAgent = navigator.userAgent;
+
+
+    // ตรวจสอบ iPhone และ iPad
+
+    const isiOS =
+        /iPhone|iPad|iPod/i.test(userAgent) ||
+        (
+            navigator.platform === "MacIntel" &&
+            navigator.maxTouchPoints > 1
+        );
+
+
+    // ตรวจสอบ Android
+
+    const isAndroid =
+        /Android/i.test(userAgent);
+
+
+    // เปิด Chrome บน iPhone / iPad
+
+    if (isiOS) {
+
+        chromeButton.href =
+            "googlechromes://boostrankvlr.github.io/store/";
+
+        chromeButton.target = "_self";
+
+    }
+
+
+    // เปิด Chrome บน Android
+
+    else if (isAndroid) {
+
+        chromeButton.href =
+
+            "intent://boostrankvlr.github.io/store/" +
+
+            "#Intent;" +
+
+            "scheme=https;" +
+
+            "package=com.android.chrome;" +
+
+            "S.browser_fallback_url=" +
+
+            encodeURIComponent(shopURL) +
+
+            ";end";
+
+        chromeButton.target = "_self";
+
+    }
+
+
+    // คอมพิวเตอร์หรืออุปกรณ์อื่น
+
+    else {
+
+        chromeButton.href = shopURL;
+
+        chromeButton.target = "_blank";
+
+    }
+
+})();
