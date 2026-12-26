@@ -1,11 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="th">
 
 <head>
 
-    <!-- =========================================
-         01. ตั้งค่าพื้นฐานเว็บไซต์
-    ========================================== -->
+    <!-- 01. ตั้งค่าพื้นฐานเว็บไซต์ -->
 
     <meta charset="UTF-8">
 
@@ -17,9 +16,7 @@
     <meta name="theme-color" content="#A52BF3">
 
 
-    <!-- =========================================
-         02. ชื่อและรายละเอียดเว็บไซต์
-    ========================================== -->
+    <!-- 02. ชื่อและรายละเอียดเว็บไซต์ -->
 
     <title>Boost Rank Valorant by Phatchuu</title>
 
@@ -31,8 +28,7 @@
 
 
     <!-- =========================================
-         03. พรีวิวสำหรับแชร์ลิงก์
-         Facebook / Instagram / Discord
+         03. ตั้งค่าพรีวิว Facebook / IG / Discord
     ========================================== -->
 
     <meta property="og:type"
@@ -55,34 +51,32 @@
 
 
     <!-- =========================================
-         04. รูปพรีวิวร้าน
+         04. รูปพรีวิวใหม่ PNG ขนาด 1200 x 630
     ========================================== -->
 
     <meta property="og:image"
-          content="https://boostrankvlr.github.io/store/preview.png">
+          content="https://boostrankvlr.github.io/store/preview-social.png">
 
     <meta property="og:image:url"
-          content="https://boostrankvlr.github.io/store/preview.png">
+          content="https://boostrankvlr.github.io/store/preview-social.png">
 
     <meta property="og:image:secure_url"
-          content="https://boostrankvlr.github.io/store/preview.png">
+          content="https://boostrankvlr.github.io/store/preview-social.png">
 
     <meta property="og:image:type"
           content="image/png">
 
     <meta property="og:image:width"
-          content="3750">
+          content="1200">
 
     <meta property="og:image:height"
-          content="1969">
+          content="630">
 
     <meta property="og:image:alt"
           content="Boost Rank Valorant by Phatchuu ตารางราคาบูสแรงค์">
 
 
-    <!-- =========================================
-         05. พรีวิวสำหรับ X
-    ========================================== -->
+    <!-- 05. พรีวิวสำหรับ X -->
 
     <meta name="twitter:card"
           content="summary_large_image">
@@ -94,24 +88,20 @@
           content="ยิ่งบูสเยอะ ยิ่งคุ้ม การันตีทีมงาน Radiant เช็กราคาออนไลน์ได้ทันที">
 
     <meta name="twitter:image"
-          content="https://boostrankvlr.github.io/store/preview.png">
+          content="https://boostrankvlr.github.io/store/preview-social.png">
 
     <meta name="twitter:image:alt"
           content="Boost Rank Valorant by Phatchuu">
 
 
-    <!-- =========================================
-         06. ไอคอนเว็บไซต์
-    ========================================== -->
+    <!-- 06. ไอคอนเว็บไซต์ -->
 
     <link rel="icon"
           type="image/png"
           href="./logo.png">
 
 
-    <!-- =========================================
-         07. ฟอนต์เว็บไซต์
-    ========================================== -->
+    <!-- 07. ฟอนต์ Gothic และ Gaming -->
 
     <link rel="preconnect"
           href="https://fonts.googleapis.com">
@@ -126,9 +116,7 @@
     >
 
 
-    <!-- =========================================
-         08. โหลดโลโก้ร้านล่วงหน้า
-    ========================================== -->
+    <!-- 08. โหลดโลโก้ร้านล่วงหน้า -->
 
     <link
         rel="preload"
@@ -138,53 +126,37 @@
     >
 
 
-    <!-- =========================================
-         09. เชื่อมไฟล์ CSS
-    ========================================== -->
+    <!-- 09. เชื่อมไฟล์ CSS -->
 
     <link rel="stylesheet"
           href="./style.css?v=11">
 
 
-    <!-- =========================================
-         10. เชื่อมไฟล์ JavaScript
-    ========================================== -->
+    <!-- 10. เชื่อมไฟล์ JavaScript -->
 
     <script src="./script.js?v=11"
             defer></script>
 
 
-    <!-- =========================================
-         11. CSS เพิ่มเติม
-         รองรับมือถือและโลโก้เบราว์เซอร์
-    ========================================== -->
+    <!-- 11. CSS เพิ่มเติมสำหรับมือถือ -->
 
     <style>
 
         img {
-
             max-width: 100%;
-
         }
 
-
         [hidden] {
-
             display: none !important;
-
         }
 
 
         /* โลโก้ร้าน */
 
         .shop-logo {
-
             height: auto;
-
             aspect-ratio: 1774 / 887;
-
             object-fit: contain;
-
         }
 
 
@@ -194,134 +166,76 @@
         .radiant-badge,
         .discord-icon,
         .step-icon {
-
             object-fit: contain;
-
         }
 
 
         /* ซ่อน Popup จนกว่า JavaScript จะเปิด */
 
         .welcome-popup:not([open]) {
-
             display: none;
-
         }
 
 
-        /* =====================================
-           ข้อความแนะนำเบราว์เซอร์
-        ====================================== */
+        /* ข้อความแนะนำเบราว์เซอร์ */
 
         .browser-recommendation {
-
             margin: 12px 0 18px;
-
             font-size: 16px;
-
             line-height: 1.9;
-
             color: #ead4fa;
-
         }
-
 
         .browser-highlight {
-
             display: block;
-
             font-size: 22px;
-
             font-weight: 600;
-
             color: #efd0ff;
-
             text-shadow: 0 0 12px #b936ff70;
-
         }
 
 
-        /* =====================================
-           โลโก้เบราว์เซอร์แบบรูปประกอบ
-
-           ไม่สามารถกดเปิดลิงก์ได้
-        ====================================== */
+        /* โลโก้ Safari และ Chrome */
 
         .browser-display {
-
             display: flex;
-
             align-items: center;
-
             justify-content: center;
-
             gap: 30px;
-
             margin: 16px 0 22px;
-
         }
-
 
         .browser-display-item {
-
             display: flex;
-
             flex-direction: column;
-
             align-items: center;
-
             gap: 8px;
-
             cursor: default;
-
         }
-
 
         .browser-display-logo {
-
             width: 56px;
-
             height: 56px;
-
             object-fit: contain;
-
         }
-
 
         .browser-display-item strong {
-
             font-family: 'Orbitron', sans-serif;
-
             color: #e9ceff;
-
             font-size: 12px;
-
             letter-spacing: 1px;
-
         }
-
 
         .safari-display {
-
-            filter: drop-shadow(
-                0 0 10px #55c8ff60
-            );
-
+            filter: drop-shadow(0 0 10px #55c8ff60);
         }
-
 
         .chrome-display {
-
-            filter: drop-shadow(
-                0 0 10px #ffffff30
-            );
-
+            filter: drop-shadow(0 0 10px #ffffff30);
         }
 
 
-        /* =====================================
-           รองรับมือถือ
-        ====================================== */
+        /* รองรับหน้าจอมือถือ */
 
         @media (max-width: 600px) {
 
@@ -329,48 +243,29 @@
             .rank-visual,
             .contact-text,
             .promotion-content {
-
                 min-width: 0;
-
             }
-
 
             .rank-icon {
-
                 max-width: 100%;
-
             }
-
 
             select {
-
                 max-width: 100%;
-
                 font-size: 16px;
-
             }
-
 
             .browser-recommendation {
-
                 font-size: 14px;
-
             }
-
 
             .browser-highlight {
-
                 font-size: 19px;
-
             }
 
-
             .browser-display-logo {
-
                 width: 48px;
-
                 height: 48px;
-
             }
 
         }
@@ -382,11 +277,8 @@
 
 <body>
 
-
     <!-- =========================================
          12. WELCOME POPUP
-
-         แสดงคำแนะนำก่อนเข้าสู่หน้าคำนวณราคา
     ========================================== -->
 
     <dialog
@@ -394,7 +286,6 @@
         class="welcome-popup"
         aria-labelledby="welcome-title"
     >
-
 
         <!-- Smoke ภายใน Popup -->
 
@@ -410,13 +301,11 @@
             class="welcome-decoration"
             aria-hidden="true"
         >
-
             ✧ ━━━━━ ✦ ━━━━━ ✧
-
         </div>
 
 
-        <!-- โลโก้ร้าน -->
+        <!-- โลโก้ร้านภายใน Popup -->
 
         <img
             src="./logo.png"
@@ -435,24 +324,18 @@
             id="welcome-title"
             class="welcome-title"
         >
-
             เพื่อประสบการณ์ที่ดีที่สุด
-
         </h2>
 
 
-        <!-- =====================================
-             13. ข้อความแนะนำเบราว์เซอร์
-        ====================================== -->
+        <!-- 13. ข้อความแนะนำเบราว์เซอร์ -->
 
         <p class="browser-recommendation">
 
             แนะนำให้เปิดลิงก์ผ่าน
 
             <strong class="browser-highlight">
-
                 Safari หรือ Chrome
-
             </strong>
 
             เพื่อประสบการณ์การใช้งานที่ดีที่สุด
@@ -460,20 +343,13 @@
         </p>
 
 
-        <!-- =====================================
-             14. โลโก้เบราว์เซอร์
-
-             เป็นรูปประกอบเท่านั้น
-             ไม่ใช่ลิงก์หรือปุ่มกด
-        ====================================== -->
+        <!-- 14. รูปประกอบ Safari และ Chrome -->
 
         <div class="browser-display">
-
 
             <!-- Safari -->
 
             <div class="browser-display-item">
-
 
                 <img
                     src="./Safari.png"
@@ -485,21 +361,14 @@
                     onerror="this.hidden=true"
                 >
 
-
-                <strong>
-
-                    SAFARI
-
-                </strong>
-
+                <strong>SAFARI</strong>
 
             </div>
 
 
-            <!-- Google Chrome -->
+            <!-- Chrome -->
 
             <div class="browser-display-item">
-
 
                 <img
                     src="./Chrome.png"
@@ -511,32 +380,21 @@
                     onerror="this.hidden=true"
                 >
 
-
-                <strong>
-
-                    CHROME
-
-                </strong>
-
+                <strong>CHROME</strong>
 
             </div>
-
 
         </div>
 
 
-        <!-- =====================================
-             15. ปุ่มคัดลอกลิงก์เว็บไซต์
-        ====================================== -->
+        <!-- 15. ปุ่มคัดลอกลิงก์เว็บไซต์ -->
 
         <button
             type="button"
             id="welcome-copy"
             class="welcome-copy"
         >
-
             คัดลอกลิงก์เว็บไซต์
-
         </button>
 
 
@@ -549,7 +407,7 @@
         ></p>
 
 
-        <!-- ลิงก์สำรองกรณีคัดลอกไม่ได้ -->
+        <!-- ลิงก์สำรองเมื่อคัดลอกไม่ได้ -->
 
         <input
             id="welcome-url"
@@ -562,42 +420,29 @@
         >
 
 
-        <!-- =====================================
-             16. ปุ่มเข้าสู่หน้าคำนวณราคา
-        ====================================== -->
+        <!-- 16. ปุ่มเข้าสู่หน้าคำนวณราคา -->
 
         <button
             type="button"
             id="welcome-enter"
             class="welcome-enter"
         >
-
             เข้าสู่หน้าคำนวณราคา ➜
-
         </button>
 
-
         <p class="welcome-note">
-
             สามารถใช้งานผ่านเบราว์เซอร์ปัจจุบันต่อได้
-
         </p>
 
-
         <div class="welcome-footer">
-
             ✦ ยิ่งบูสเยอะ ยิ่งคุ้ม ✦
-
         </div>
-
 
     </dialog>
 
 
     <!-- =========================================
-         17. เอฟเฟกต์พื้นหลัง
-
-         Smoke ลอยด้านซ้ายและขวา
+         17. เอฟเฟกต์พื้นหลังและ Smoke
     ========================================== -->
 
     <div
@@ -605,40 +450,29 @@
         aria-hidden="true"
     >
 
-
         <div class="mystic-smoke smoke-left"></div>
 
-
         <div class="mystic-smoke smoke-right"></div>
-
 
     </div>
 
 
-    <!-- =========================================
-         18. โครงสร้างเว็บไซต์หลัก
-    ========================================== -->
+    <!-- 18. โครงสร้างเว็บไซต์หลัก -->
 
     <main class="container">
 
 
-        <!-- =====================================
-             19. โลโก้ร้าน
-        ====================================== -->
+        <!-- 19. โลโก้ร้าน -->
 
         <header class="header">
-
 
             <h1
                 id="shop-name"
                 class="shop-name"
                 hidden
             >
-
                 Boost Rank Valorant by Phatchuu
-
             </h1>
-
 
             <img
                 src="./logo.png"
@@ -652,59 +486,43 @@
                 onerror="this.hidden=true; document.getElementById('shop-name').hidden=false"
             >
 
-
         </header>
 
 
-        <!-- =====================================
-             20. ระบบคำนวณราคาบูสแรงค์
-        ====================================== -->
+        <!-- 20. ระบบคำนวณราคาบูสแรงค์ -->
 
         <section
             class="calculator"
             aria-labelledby="calculator-title"
         >
 
-
             <h2
                 id="calculator-title"
                 class="section-title"
             >
-
                 RANK CALCULATOR
-
             </h2>
 
-
             <p class="subtitle">
-
                 เลือกแรงค์เพื่อคำนวณราคาบูส
-
             </p>
 
 
             <div class="rank-selection">
 
 
-                <!-- =============================
-                     21. แรงค์ปัจจุบัน
-                ============================== -->
+                <!-- 21. แรงค์ปัจจุบัน -->
 
                 <div
                     class="rank-card"
                     id="current-card"
                 >
 
-
                     <label for="current-rank">
-
                         แรงค์ปัจจุบัน
-
                     </label>
 
-
                     <div class="rank-visual">
-
 
                         <img
                             src="./Iron.png"
@@ -717,76 +535,54 @@
                             decoding="async"
                         >
 
-
                         <span
                             id="current-fallback"
                             class="rank-fallback"
                             hidden
                         >
-
                             IRON
-
                         </span>
-
 
                     </div>
 
-
                     <h3 id="current-name">
-
                         IRON 1
-
                     </h3>
-
 
                     <select
                         id="current-rank"
                         disabled
                     >
-
                         <option value="">
-
                             เลือกแรงค์
-
                         </option>
-
                     </select>
-
 
                 </div>
 
 
-                <!-- ลูกศร -->
+                <!-- ลูกศรตรงกลาง -->
 
                 <div
                     class="arrow"
                     aria-hidden="true"
                 >
-
                     ➜
-
                 </div>
 
 
-                <!-- =============================
-                     22. แรงค์ที่ต้องการ
-                ============================== -->
+                <!-- 22. แรงค์ที่ต้องการ -->
 
                 <div
                     class="rank-card"
                     id="target-card"
                 >
 
-
                     <label for="target-rank">
-
                         แรงค์ที่ต้องการ
-
                     </label>
 
-
                     <div class="rank-visual">
-
 
                         <img
                             src="./Iron.png"
@@ -799,121 +595,89 @@
                             decoding="async"
                         >
 
-
                         <span
                             id="target-fallback"
                             class="rank-fallback"
                             hidden
                         >
-
                             IRON
-
                         </span>
-
 
                     </div>
 
-
                     <h3 id="target-name">
-
                         IRON 2
-
                     </h3>
-
 
                     <select
                         id="target-rank"
                         disabled
                     >
-
                         <option value="">
-
                             เลือกแรงค์
-
                         </option>
-
                     </select>
 
-
                 </div>
-
 
             </div>
 
 
-            <!-- =================================
-                 23. รายละเอียดราคาต่อขั้น
-            ================================== -->
+            <!-- 23. รายละเอียดราคาต่อขั้น -->
 
             <section
                 class="price-details"
                 aria-labelledby="price-details-title"
             >
 
-
                 <div class="details-heading">
 
-
                     <h3 id="price-details-title">
-
                         รายละเอียดราคา
-
                     </h3>
 
-
                     <span id="step-count">
-
                         0 ขั้น
-
                     </span>
-
 
                 </div>
 
 
+                <!-- ราคาต่อขั้นจาก JavaScript -->
+
                 <div id="price-list"></div>
 
 
-                <!-- =============================
-                     24. งานเร่ง +20%
-                ============================== -->
+                <!-- 24. งานเร่ง +20% -->
 
                 <label
                     class="urgent-option"
                     for="urgent-service"
                 >
 
-
                     <input
                         type="checkbox"
                         id="urgent-service"
                     >
-
 
                     <span class="urgent-text">
 
                         ⚡ งานเร่ง / ลัดคิว
 
                         <small>
-
                             เพิ่มค่าบริการ 20%
-
                         </small>
 
                     </span>
 
-
                     <span class="urgent-badge">
-
                         +20%
-
                     </span>
-
 
                 </label>
 
 
-                <!-- ค่าบริการงานเร่ง -->
+                <!-- แสดงค่าบริการงานเร่ง -->
 
                 <div
                     id="urgent-fee-row"
@@ -921,124 +685,83 @@
                     hidden
                 >
 
-
                     <span>
-
                         ค่าบริการงานเร่ง
-
                     </span>
-
 
                     <span id="urgent-fee">
-
                         ฿0
-
                     </span>
-
 
                 </div>
 
 
-                <!-- =============================
-                     25. ราคารวมทั้งหมด
-                ============================== -->
+                <!-- 25. ราคารวมทั้งหมด -->
 
                 <div class="total-section">
 
-
                     <p>
-
                         ราคารวมทั้งหมด
-
                     </p>
-
 
                     <div
                         id="total-price"
                         aria-live="polite"
                         aria-atomic="true"
                     >
-
                         ฿0
-
                     </div>
-
 
                 </div>
 
 
-                <!-- =============================
-                     26. โปรโมชั่น Gothic Crystal
-                ============================== -->
+                <!-- 26. โปรโมชั่น Gothic Crystal -->
 
                 <div class="promotion-banner">
-
 
                     <span
                         class="banner-sparkle left"
                         aria-hidden="true"
                     >
-
                         ✧
-
                     </span>
-
 
                     <div class="promotion-content">
 
-
                         <div class="promotion-headline">
-
 
                             <span
                                 id="discount-message"
                                 class="discount-message"
                             >
-
                                 ยิ่งบูสเยอะ
-
                             </span>
-
 
                             <span class="promotion-highlight">
-
                                 ยิ่งคุ้ม
-
                             </span>
-
 
                         </div>
 
-
                         <small class="promotion-subtitle">
-
                             บูสหลายขั้นมีส่วนลดให้
-
                         </small>
 
-
                     </div>
-
 
                     <span
                         class="banner-sparkle right"
                         aria-hidden="true"
                     >
-
                         ✧
-
                     </span>
-
 
                 </div>
 
 
-                <!-- =============================
-                     27. การันตีทีมงาน Radiant
-                ============================== -->
+                <!-- 27. การันตีทีมงาน Radiant -->
 
                 <div class="radiant-guarantee">
-
 
                     <img
                         src="./Radiant.png"
@@ -1051,36 +774,24 @@
                         onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='true';this.src='./Radaint.png';}else{this.hidden=true;}"
                     >
 
-
                     <div class="guarantee-content">
 
-
                         <span class="guarantee-title">
-
                             การันตีเล่นโดยทีมงาน
-
                         </span>
-
 
                         <span class="radiant-title">
-
                             RADIANT
-
                         </span>
-
 
                     </div>
 
-
                 </div>
-
 
             </section>
 
 
-            <!-- =================================
-                 28. ติดต่อผ่าน Discord
-            ================================== -->
+            <!-- 28. ติดต่อร้านผ่าน Discord -->
 
             <a
                 id="contact-button"
@@ -1089,7 +800,6 @@
                 target="_blank"
                 rel="noopener noreferrer"
             >
-
 
                 <img
                     src="./discord.png"
@@ -1102,61 +812,43 @@
                     onerror="this.hidden=true"
                 >
 
-
                 <span class="contact-text">
 
-
                     <span>
-
                         ติดต่อบูสแรงค์ทางดิสคอร์ด
-
                     </span>
 
-
                     <small>
-
                         CONTACT US ON DISCORD
-
                     </small>
 
-
                 </span>
-
 
             </a>
 
 
-            <!-- =================================
-                 29. เงื่อนไขการให้บริการ
-            ================================== -->
+            <!-- 29. ซ่อนข้อความ ELO
+                 เก็บ ID ไว้เพื่อให้ JavaScript ทำงานได้ -->
 
             <p
                 id="notice"
                 class="notice"
                 hidden
             >
-
                 กรณี ELO ไม่ดี แพ้มาเยอะ
                 ชนะได้แต้มน้อย แพ้เสียแต้มเยอะ
                 อาจมีส่วนต่างเล็กน้อย
                 และใช้เวลานานขึ้น
-
             </p>
-
 
         </section>
 
 
-        <!-- =====================================
-             30. ส่วนท้ายเว็บไซต์
-        ====================================== -->
+        <!-- 30. ส่วนท้ายเว็บไซต์ -->
 
         <footer>
-
             © Boost Rank Valorant by Phatchuu
-
         </footer>
-
 
     </main>
 
@@ -1164,12 +856,9 @@
     <!-- แจ้งเตือนกรณีปิด JavaScript -->
 
     <noscript>
-
         กรุณาเปิดใช้งาน JavaScript
         เพื่อใช้ระบบคำนวณราคาบูสแรงค์
-
     </noscript>
-
 
 </body>
 
