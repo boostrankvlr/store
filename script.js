@@ -1533,6 +1533,13 @@ initialize();
 
         popup.classList.add("welcome-closing");
 
+        popup.classList.add("welcome-closing");
+
+enterButton.textContent =
+    "✦ กำลังเข้าสู่หน้าคำนวณราคา...";
+
+enterButton.disabled = true;
+
 
         popup.addEventListener(
 
