@@ -975,5 +975,21 @@ document.getElementById("target-rank")
 
 
 
+// เอฟเฟกต์เบา ๆ เมื่อเปลี่ยนแรงค์ปัจจุบัน
+
+document.getElementById("current-rank")
+    .addEventListener("change", function () {
+
+        const card =
+            document.getElementById("current-card");
+
+        card.classList.remove("soft-glow");
+
+        void card.offsetWidth;
+
+        card.classList.add("soft-glow");
+
+    });
+
 
 
