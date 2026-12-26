@@ -1455,3 +1455,153 @@ function initialize() {
 // เริ่มทำงานเมื่อ HTML พร้อม
 
 initialize();
+
+
+// =========================================
+// WELCOME POPUP SYSTEM
+// แสดงครั้งเดียวต่อแท็บ
+// =========================================
+
+(function () {
+
+    const popup =
+        document.getElementById("welcome-popup");
+
+    const enterButton =
+        document.getElementById("welcome-enter");
+
+    const copyButton =
+        document.getElementById("welcome-copy");
+
+    const status =
+        document.getElementById("welcome-status");
+
+    const urlInput =
+        document.getElementById("welcome-url");
+
+    const shopURL =
+        "https://boostrankvlr.github.io/store";
+
+
+    // ป้องกันข้อผิดพลาดหาก HTML ยังไม่ครบ
+
+    if (
+        !popup ||
+        !enterButton ||
+        !copyButton ||
+        !status ||
+        !urlInput
+    ) {
+
+        return;
+
+    }
+
+
+    // ตรวจสอบว่าเคยแสดง Popup แล้วหรือยัง
+
+    let alreadySeen = false;
+
+    try {
+
+        alreadySeen =
+            sessionStorage.getItem("welcomeSeen") === "true";
+
+    } catch (error) {
+
+        // ยังสามารถเปิดเว็บไซต์ต่อได้
+
+    }
+
+
+    // เปิด Popup
+
+    if (!alreadySeen) {
+
+        try {
+
+            popup.showModal();
+
+        } catch (error) {
+
+            popup.setAttribute("open", "");
+
+            popup.classList.add("welcome-fallback");
+
+        }
+
+        document.body.classList.add("welcome-open");
+
+    }
+
+
+    // เมื่อเข้าสู่เว็บไซต์
+
+    function finishWelcome() {
+
+        document.body.classList.remove("welcome-open");
+
+        try {
+
+            sessionStorage.setItem("welcomeSeen", "true");
+
+        } catch (error) {
+
+            // ไม่กระทบระบบคำนวณราคา
+
+        }
+
+    }
+
+
+    // ปุ่มเข้าสู่หน้าคำนวณราคา
+
+    enterButton.addEventListener("click", function () {
+
+        if (typeof popup.close === "function") {
+
+            popup.close();
+
+        } else {
+
+            popup.removeAttribute("open");
+
+        }
+
+        finishWelcome();
+
+    });
+
+
+    // รองรับการปิดด้วยปุ่ม Escape
+
+    popup.addEventListener("close", finishWelcome);
+
+
+    // ปุ่มคัดลอกลิงก์
+
+    copyButton.addEventListener("click", async function () {
+
+        try {
+
+            await navigator.clipboard.writeText(shopURL);
+
+            status.textContent =
+                "✓ คัดลอกลิงก์แล้ว นำไปเปิดใน Safari หรือ Chrome ได้เลย";
+
+        } catch (error) {
+
+            urlInput.hidden = false;
+
+            urlInput.focus();
+
+            urlInput.select();
+
+            status.textContent =
+                "กดค้างที่ลิงก์เพื่อคัดลอกด้วยตนเอง";
+
+        }
+
+    });
+
+})();
