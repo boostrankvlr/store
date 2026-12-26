@@ -1,0 +1,671 @@
+
+// =======================================
+// BOOST RANK VALORANT BY PHATCHUU
+// ระบบคำนวณราคาบูสแรงค์
+// =======================================
+
+
+// =======================================
+// 01. กำหนดราคาบูสแรงค์ทั้งหมด
+//
+// หากต้องการเปลี่ยนราคาในอนาคต
+// สามารถแก้ตัวเลขในส่วนนี้ได้เลย
+// =======================================
+
+const prices = {
+
+    // IRON
+    "Iron 1": 25,
+    "Iron 2": 30,
+    "Iron 3": 35,
+
+    // BRONZE
+    "Bronze 1": 40,
+    "Bronze 2": 45,
+    "Bronze 3": 60,
+
+    // SILVER
+    "Silver 1": 65,
+    "Silver 2": 70,
+    "Silver 3": 75,
+
+    // GOLD
+    "Gold 1": 80,
+    "Gold 2": 85,
+    "Gold 3": 90,
+
+    // PLATINUM
+    "Platinum 1": 95,
+    "Platinum 2": 105,
+    "Platinum 3": 115,
+
+    // DIAMOND
+    "Diamond 1": 150,
+    "Diamond 2": 200,
+    "Diamond 3": 250,
+
+    // ASCENDANT
+    "Ascendant 1": 300,
+    "Ascendant 2": 350,
+    "Ascendant 3": 400,
+
+    // IMMORTAL
+    "Immortal 1": 400,
+    "Immortal 2": 500,
+    "Immortal 3": 600
+
+};
+
+
+// =======================================
+// 02. การตั้งค่าร้าน
+// สามารถเปลี่ยนข้อความได้จากตรงนี้
+// =======================================
+
+const settings = {
+
+    shopName: "Boost Rank Valorant by Phatchuu",
+
+    discord: "https://discord.gg/twYHKVTC",
+
+    // มากกว่า 4 ขั้น ให้สอบถามส่วนลด
+
+    discountSteps: 4,
+
+    discountMessage:
+        "ติดต่อร้านเพื่อสอบถามส่วนลดพิเศษ",
+
+    notice:
+        "กรณี ELO ไม่ดี แพ้มาเยอะ ชนะได้แต้มน้อย แพ้เสียแต้มเยอะ อาจมีส่วนต่างเล็กน้อยและใช้เวลานานขึ้น"
+
+};
+
+
+// =======================================
+// 03. เรียงลำดับแรงค์ทั้งหมด
+// ห้ามสลับลำดับ เพราะใช้คำนวณราคา
+// =======================================
+
+const ranks = [
+
+    "Iron 1",
+    "Iron 2",
+    "Iron 3",
+
+    "Bronze 1",
+    "Bronze 2",
+    "Bronze 3",
+
+    "Silver 1",
+    "Silver 2",
+    "Silver 3",
+
+    "Gold 1",
+    "Gold 2",
+    "Gold 3",
+
+    "Platinum 1",
+    "Platinum 2",
+    "Platinum 3",
+
+    "Diamond 1",
+    "Diamond 2",
+    "Diamond 3",
+
+    "Ascendant 1",
+    "Ascendant 2",
+    "Ascendant 3",
+
+    "Immortal 1",
+    "Immortal 2",
+    "Immortal 3",
+
+    "Radiant"
+
+];
+
+
+// =======================================
+// 04. สีเรืองแสงของแต่ละแรงค์
+// สามารถปรับสีได้ตามต้องการ
+// =======================================
+
+const rankColors = {
+
+    Iron: "#A7A7A7",
+
+    Bronze: "#D99855",
+
+    Silver: "#D5E0E9",
+
+    Gold: "#FFD557",
+
+    Platinum: "#49E2DC",
+
+    Diamond: "#C58BFF",
+
+    Ascendant: "#53ED9D",
+
+    Immortal: "#FF527B",
+
+    Radiant: "#FFF0A4"
+
+};
+
+
+// =======================================
+// 05. ตำแหน่งไฟล์รูปแรงค์
+//
+// ใช้ชื่อไฟล์ตรงกับที่อัปโหลดใน GitHub
+// ไม่ต้องสร้างโฟลเดอร์เพิ่ม
+// =======================================
+
+const rankImages = {
+
+    Iron: "./Iron.png",
+
+    Bronze: "./Bronze.png",
+
+    Silver: "./Silver.png",
+
+    Gold: "./Gold.png",
+
+    Platinum: "./Platinum.png",
+
+    Diamond: "./Diamond.png",
+
+    Ascendant: "./Ascendant.png",
+
+    Immortal: "./Immortal.png",
+
+    Radiant: "./Radiant.png"
+
+};
+
+
+// =======================================
+// 06. เชื่อมกับส่วนต่าง ๆ ใน index.html
+// =======================================
+
+const currentSelect =
+    document.getElementById("current-rank");
+
+const targetSelect =
+    document.getElementById("target-rank");
+
+const priceList =
+    document.getElementById("price-list");
+
+const totalPrice =
+    document.getElementById("total-price");
+
+const stepCount =
+    document.getElementById("step-count");
+
+const discountMessage =
+    document.getElementById("discount-message");
+
+
+// =======================================
+// 07. แยกชื่อระดับแรงค์
+//
+// ตัวอย่าง Diamond 2 จะได้ Diamond
+// =======================================
+
+function getTier(rank) {
+
+    return rank.split(" ")[0];
+
+}
+
+
+// =======================================
+// 08. จัดรูปแบบแสดงราคา
+// =======================================
+
+function formatPrice(price) {
+
+    return "฿" + price.toLocaleString("th-TH");
+
+}
+
+
+// =======================================
+// 09. สร้างตัวเลือกแรงค์
+// =======================================
+
+function addOption(select, rank) {
+
+    const option =
+        document.createElement("option");
+
+    option.value = rank;
+
+    option.textContent = rank;
+
+    select.appendChild(option);
+
+}
+
+
+// =======================================
+// 10. สร้างรายการแรงค์ปัจจุบัน
+// =======================================
+
+function loadCurrentRanks() {
+
+    currentSelect.replaceChildren();
+
+    // ไม่ให้เลือก Radiant เป็นแรงค์เริ่มต้น
+    // เพราะเป็นแรงค์สูงสุด
+
+    ranks.slice(0, -1).forEach(rank => {
+
+        addOption(currentSelect, rank);
+
+    });
+
+    // แรงค์เริ่มต้นเมื่อเปิดเว็บไซต์
+
+    currentSelect.value = "Iron 1";
+
+}
+
+
+// =======================================
+// 11. สร้างรายการแรงค์ปลายทาง
+//
+// แสดงเฉพาะแรงค์ที่สูงกว่าแรงค์ปัจจุบัน
+// =======================================
+
+function loadTargetRanks() {
+
+    const previousTarget = targetSelect.value;
+
+    const currentIndex =
+        ranks.indexOf(currentSelect.value);
+
+    const availableRanks =
+        ranks.slice(currentIndex + 1);
+
+    targetSelect.replaceChildren();
+
+    availableRanks.forEach(rank => {
+
+        addOption(targetSelect, rank);
+
+    });
+
+    // ถ้าแรงค์เดิมยังเลือกได้ ให้ใช้ค่าเดิม
+
+    if (availableRanks.includes(previousTarget)) {
+
+        targetSelect.value = previousTarget;
+
+    } else {
+
+        targetSelect.value = availableRanks[0];
+
+    }
+
+}
+
+
+// =======================================
+// 12. เปลี่ยนรูปแรงค์และสีเรืองแสง
+// =======================================
+
+function updateRankDisplay(type, rank) {
+
+    const tier = getTier(rank);
+
+    const card =
+        document.getElementById(type + "-card");
+
+    const image =
+        document.getElementById(type + "-icon");
+
+    const name =
+        document.getElementById(type + "-name");
+
+    const fallback =
+        document.getElementById(type + "-fallback");
+
+
+    // เปลี่ยนชื่อแรงค์
+
+    name.textContent = rank.toUpperCase();
+
+
+    // เปลี่ยนสีเรืองแสงตามแรงค์
+
+    card.style.setProperty(
+        "--rank-color",
+        rankColors[tier]
+    );
+
+
+    // ตั้งค่ารูปภาพ
+
+    fallback.textContent = tier.toUpperCase();
+
+    image.hidden = true;
+
+    fallback.hidden = false;
+
+    image.alt = rank;
+
+
+    // ถ้าโหลดรูปสำเร็จ
+
+    image.onload = function () {
+
+        image.hidden = false;
+
+        fallback.hidden = true;
+
+    };
+
+
+    // ถ้ารูปโหลดไม่ได้
+    // รองรับชื่อ Radaint.png ที่สะกดไว้เดิมด้วย
+
+    image.onerror = function () {
+
+        if (
+            tier === "Radiant" &&
+            !image.src.endsWith("/Radaint.png")
+        ) {
+
+            image.src = "./Radaint.png";
+
+            return;
+
+        }
+
+        image.hidden = true;
+
+        fallback.hidden = false;
+
+    };
+
+
+    image.src = rankImages[tier];
+
+
+    // รองรับกรณีรูปโหลดจากแคชทันที
+
+    if (image.complete && image.naturalWidth > 0) {
+
+        image.hidden = false;
+
+        fallback.hidden = true;
+
+    }
+
+}
+
+
+// =======================================
+// 13. สร้างรายการราคาแต่ละขั้น
+// =======================================
+
+function createPriceRow(fromRank, toRank, price) {
+
+    const row =
+        document.createElement("div");
+
+    row.className = "price-row";
+
+
+    // ฝั่งชื่อแรงค์
+
+    const nameContainer =
+        document.createElement("div");
+
+    nameContainer.className = "step-name";
+
+
+    // รูปแรงค์ขนาดเล็ก
+
+    const icon =
+        document.createElement("img");
+
+    icon.className = "step-icon";
+
+    icon.src = rankImages[getTier(fromRank)];
+
+    icon.alt = "";
+
+    icon.onerror = function () {
+
+        icon.hidden = true;
+
+    };
+
+
+    // ชื่อแรงค์ต้นทาง → ปลายทาง
+
+    const label =
+        document.createElement("span");
+
+    label.textContent =
+        fromRank + " → " + toRank;
+
+
+    nameContainer.appendChild(icon);
+
+    nameContainer.appendChild(label);
+
+
+    // ฝั่งราคา
+
+    const amount =
+        document.createElement("span");
+
+    amount.className = "step-price";
+
+    amount.textContent =
+        price === null
+        ? "สอบถามร้าน"
+        : formatPrice(price);
+
+
+    row.appendChild(nameContainer);
+
+    row.appendChild(amount);
+
+    priceList.appendChild(row);
+
+}
+
+
+// =======================================
+// 14. ระบบคำนวณราคาบูสแรงค์
+// =======================================
+
+function calculatePrice() {
+
+    const currentRank = currentSelect.value;
+
+    const targetRank = targetSelect.value;
+
+
+    const startIndex =
+        ranks.indexOf(currentRank);
+
+    const endIndex =
+        ranks.indexOf(targetRank);
+
+
+    // ตรวจสอบความถูกต้อง
+
+    if (
+        startIndex < 0 ||
+        endIndex <= startIndex
+    ) {
+
+        return;
+
+    }
+
+
+    // อัปเดตรูปแรงค์ทั้งสองฝั่ง
+
+    updateRankDisplay("current", currentRank);
+
+    updateRankDisplay("target", targetRank);
+
+
+    // ล้างรายการราคาเดิม
+
+    priceList.replaceChildren();
+
+
+    let total = 0;
+
+    let requiresQuote = false;
+
+
+    // จำนวนขั้นทั้งหมด
+
+    const steps = endIndex - startIndex;
+
+
+    // คำนวณราคาของแรงค์ต้นทางแต่ละขั้น
+    // ไม่คิดราคาแรงค์ปลายทางซ้ำ
+
+    for (let i = startIndex; i < endIndex; i++) {
+
+        const fromRank = ranks[i];
+
+        const toRank = ranks[i + 1];
+
+
+        // หากปลายทางเป็น Radiant
+        // ให้ติดต่อร้านเพื่อสอบถามราคา
+
+        const price =
+            toRank === "Radiant"
+            ? null
+            : prices[fromRank] ?? null;
+
+
+        // แสดงรายละเอียดราคาแต่ละขั้น
+
+        createPriceRow(
+            fromRank,
+            toRank,
+            price
+        );
+
+
+        // รวมราคา
+
+        if (price === null) {
+
+            requiresQuote = true;
+
+        } else {
+
+            total += price;
+
+        }
+
+    }
+
+
+    // แสดงจำนวนขั้น
+
+    stepCount.textContent = steps + " ขั้น";
+
+
+    // แสดงราคารวม
+
+    totalPrice.textContent =
+        requiresQuote
+        ? "สอบถามราคา"
+        : formatPrice(total);
+
+
+    // แสดงข้อความส่วนลดเมื่อเกิน 4 ขั้น
+
+    discountMessage.hidden =
+        steps <= settings.discountSteps;
+
+    discountMessage.textContent =
+        settings.discountMessage;
+
+}
+
+
+// =======================================
+// 15. ตั้งค่าข้อมูลร้านบนเว็บไซต์
+// =======================================
+
+function loadShopSettings() {
+
+    document.title = settings.shopName;
+
+    document.getElementById("shop-name")
+        .textContent = settings.shopName;
+
+    document.getElementById("contact-button")
+        .href = settings.discord;
+
+    document.getElementById("notice")
+        .textContent = settings.notice;
+
+}
+
+
+// =======================================
+// 16. อัปเดตอัตโนมัติเมื่อเปลี่ยนแรงค์
+// =======================================
+
+currentSelect.addEventListener(
+    "change",
+    function () {
+
+        loadTargetRanks();
+
+        calculatePrice();
+
+    }
+);
+
+targetSelect.addEventListener(
+    "change",
+    function () {
+
+        calculatePrice();
+
+    }
+);
+
+
+// =======================================
+// 17. เริ่มต้นระบบเมื่อเปิดเว็บไซต์
+// =======================================
+
+function initialize() {
+
+    loadShopSettings();
+
+    loadCurrentRanks();
+
+    loadTargetRanks();
+
+    // แรงค์ตัวอย่างตอนเปิดเว็บไซต์
+
+    targetSelect.value = "Iron 2";
+
+    currentSelect.disabled = false;
+
+    targetSelect.disabled = false;
+
+    calculatePrice();
+
+}
+
+initialize();
