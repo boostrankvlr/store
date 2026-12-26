@@ -315,6 +315,78 @@ function loadTargetRanks() {
 // 12. เปลี่ยนรูปแรงค์และสีเรืองแสง
 // =======================================
 
+
+// =======================================
+// 12. โหลดรูปแรงค์ล่วงหน้า
+// ลดอาการกระพริบและการโหลดซ้ำ
+// =======================================
+
+const rankImageCache = new Map();
+
+function preloadRankImages() {
+
+    Object.entries(rankImages).forEach(([tier, src]) => {
+
+        const picture = new Image();
+
+        const entry = {
+            picture: picture,
+            ready: null
+        };
+
+        let usedFallback = false;
+
+        entry.ready = new Promise(resolve => {
+
+            picture.onload = async function () {
+
+                try {
+                    await picture.decode();
+                } catch (error) {
+                    // ยังสามารถแสดงภาพที่โหลดสำเร็จได้
+                }
+
+                resolve(true);
+
+            };
+
+            picture.onerror = function () {
+
+                // รองรับชื่อ Radiant ที่สะกดไว้เดิม
+
+                if (tier === "Radiant" && !usedFallback) {
+
+                    usedFallback = true;
+
+                    picture.src = "./Radaint.png";
+
+                    return;
+
+                }
+
+                resolve(false);
+
+            };
+
+        });
+
+        rankImageCache.set(tier, entry);
+
+        picture.src = src;
+
+    });
+
+}
+
+// โหลดรูปทุกแรงค์ทันทีเมื่อเปิดเว็บไซต์
+
+preloadRankImages();
+
+
+// =======================================
+// เปลี่ยนรูปแรงค์โดยไม่โหลดซ้ำ
+// =======================================
+
 function updateRankDisplay(type, rank) {
 
     const tier = getTier(rank);
@@ -332,70 +404,47 @@ function updateRankDisplay(type, rank) {
         document.getElementById(type + "-fallback");
 
 
-    // เปลี่ยนชื่อแรงค์
+    // อัปเดตชื่อและสีแรงค์ทันที
 
     name.textContent = rank.toUpperCase();
-
-
-    // เปลี่ยนสีเรืองแสงตามแรงค์
 
     card.style.setProperty(
         "--rank-color",
         rankColors[tier]
     );
 
-
-    // ตั้งค่ารูปภาพ
-
-    fallback.textContent = tier.toUpperCase();
-
-    image.hidden = true;
-
-    fallback.hidden = false;
-
-    image.alt = rank;
+    card.dataset.requestedTier = tier;
 
 
-    // ถ้าโหลดรูปสำเร็จ
+    // ถ้าเป็นรูปแรงค์เดิม ไม่ต้องเปลี่ยนรูปซ้ำ
+    // เช่น Diamond 1 เปลี่ยนเป็น Diamond 2
 
-    image.onload = function () {
+    if (
+        image.dataset.tier === tier &&
+        image.naturalWidth > 0 &&
+        !image.hidden
+    ) {
 
-        image.hidden = false;
+        return;
 
-        fallback.hidden = true;
-
-    };
+    }
 
 
-    // ถ้ารูปโหลดไม่ได้
-    // รองรับชื่อ Radaint.png ที่สะกดไว้เดิมด้วย
+    const cached = rankImageCache.get(tier);
 
-    image.onerror = function () {
+    function showImage() {
 
-        if (
-            tier === "Radiant" &&
-            !image.src.endsWith("/Radaint.png")
-        ) {
+        // ป้องกันปัญหารูปผิดแรงค์เมื่อกดเร็ว ๆ
 
-            image.src = "./Radaint.png";
-
+        if (card.dataset.requestedTier !== tier) {
             return;
-
         }
 
-        image.hidden = true;
+        image.src = cached.picture.src;
 
-        fallback.hidden = false;
+        image.alt = rank;
 
-    };
-
-
-    image.src = rankImages[tier];
-
-
-    // รองรับกรณีรูปโหลดจากแคชทันที
-
-    if (image.complete && image.naturalWidth > 0) {
+        image.dataset.tier = tier;
 
         image.hidden = false;
 
@@ -403,7 +452,44 @@ function updateRankDisplay(type, rank) {
 
     }
 
+
+    // รูปที่โหลดเสร็จแล้วจะแสดงทันที
+
+    if (
+        cached &&
+        cached.picture.complete &&
+        cached.picture.naturalWidth > 0
+    ) {
+
+        showImage();
+
+        return;
+
+    }
+
+
+    // ถ้ายังโหลดไม่เสร็จ ให้แสดงชื่อแรงค์ชั่วคราว
+
+    fallback.textContent = tier.toUpperCase();
+
+    fallback.hidden = false;
+
+    image.hidden = true;
+
+    if (cached) {
+
+        cached.ready.then(success => {
+
+            if (success) {
+                showImage();
+            }
+
+        });
+
+    }
+
 }
+
 
 
 // =======================================
