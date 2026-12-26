@@ -72,8 +72,8 @@ const settings = {
 
     discountSteps: 4,
 
-    discountMessage:
-        "ติดต่อร้านเพื่อสอบถามส่วนลดพิเศษ",
+discountMessage:
+    "ยิ่งบูสเยอะ ยิ่งคุ้ม",
 
     notice:
         "กรณี ELO ไม่ดี แพ้มาเยอะ ชนะได้แต้มน้อย แพ้เสียแต้มเยอะ อาจมีส่วนต่างเล็กน้อยและใช้เวลานานขึ้น"
@@ -590,9 +590,7 @@ function calculatePrice() {
 
     // แสดงข้อความส่วนลดเมื่อเกิน 4 ขั้น
 
-    discountMessage.hidden =
-        steps <= settings.discountSteps;
-
+   discountMessage.hidden = false;
     discountMessage.textContent =
         settings.discountMessage;
 
