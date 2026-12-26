@@ -1881,3 +1881,339 @@ body.welcome-open {
     }
 
 }
+
+/* =========================================
+   MYSTIC POPUP ANIMATION
+   เอฟเฟกต์เปิดและปิด Popup
+========================================== */
+
+
+/* เอฟเฟกต์ตอน Popup เปิด */
+
+.welcome-popup[open] {
+
+    animation:
+        mysticPopupEnter 0.75s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+
+}
+
+
+/* เด้งดึ๋งแบบนุ่มนวล */
+
+@keyframes mysticPopupEnter {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(0.65);
+
+    }
+
+    45% {
+
+        opacity: 1;
+
+        transform:
+            translateY(-5px)
+            scale(1.045);
+
+    }
+
+    70% {
+
+        transform:
+            translateY(0)
+            scale(0.97);
+
+    }
+
+    85% {
+
+        transform: scale(1.015);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* =========================================
+   ประกายดาวบริเวณมุม Popup
+========================================== */
+
+.welcome-popup::before,
+.welcome-popup::after {
+
+    content: "✦";
+
+    position: absolute;
+
+    color: #f8d9ff;
+
+    font-size: 30px;
+
+    pointer-events: none;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #e44cff,
+        0 0 30px #b52bff;
+
+    z-index: 3;
+
+    animation:
+        mysticCornerSparkle 2.8s
+        ease-in-out infinite;
+
+}
+
+
+/* มุมซ้ายบน */
+
+.welcome-popup::before {
+
+    top: 10px;
+
+    left: 16px;
+
+}
+
+
+/* มุมขวาล่าง */
+
+.welcome-popup::after {
+
+    bottom: 10px;
+
+    right: 16px;
+
+    animation-delay: 1.4s;
+
+}
+
+
+@keyframes mysticCornerSparkle {
+
+    0%, 100% {
+
+        opacity: 0.25;
+
+        transform: scale(0.7) rotate(0deg);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform: scale(1.2) rotate(25deg);
+
+    }
+
+}
+
+
+/* =========================================
+   แสงไหลผ่านปุ่มเข้าสู่เว็บไซต์
+========================================== */
+
+.welcome-enter {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.welcome-enter::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -100%;
+
+    width: 65%;
+
+    height: 100%;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        100deg,
+        transparent,
+        #ffffff55,
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    animation:
+        mysticButtonShine 4s
+        ease-in-out infinite;
+
+}
+
+
+@keyframes mysticButtonShine {
+
+    0%, 55% {
+
+        left: -100%;
+
+    }
+
+    85%, 100% {
+
+        left: 150%;
+
+    }
+
+}
+
+
+/* =========================================
+   เอฟเฟกต์ตอนกดปิด Popup
+========================================== */
+
+.welcome-popup[open].welcome-closing {
+
+    pointer-events: none;
+
+    animation:
+        mysticPopupExit 0.45s
+        ease-in-out
+        both;
+
+}
+
+
+@keyframes mysticPopupExit {
+
+    0% {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+    30% {
+
+        opacity: 1;
+
+        transform: scale(1.04);
+
+    }
+
+    65% {
+
+        opacity: 0.7;
+
+        transform: scale(0.95);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translateY(-25px)
+            scale(0.75);
+
+    }
+
+}
+
+
+/* ประกายแสงตอนปิด */
+
+.welcome-popup.welcome-closing::before,
+.welcome-popup.welcome-closing::after {
+
+    animation:
+        mysticExitSparkle 0.45s
+        ease-out
+        both;
+
+}
+
+
+@keyframes mysticExitSparkle {
+
+    0% {
+
+        opacity: 1;
+
+        transform: scale(0.6);
+
+    }
+
+    45% {
+
+        opacity: 1;
+
+        transform: scale(1.8) rotate(45deg);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform: scale(2.2) rotate(90deg);
+
+    }
+
+}
+
+
+/* =========================================
+   ลดขนาดประกายบนมือถือ
+========================================== */
+
+@media (max-width: 600px) {
+
+    .welcome-popup::before,
+    .welcome-popup::after {
+
+        font-size: 22px;
+
+    }
+
+}
+
+
+/* =========================================
+   รองรับผู้ใช้ที่ต้องการลดการเคลื่อนไหว
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .welcome-popup[open],
+    .welcome-popup[open].welcome-closing,
+    .welcome-popup::before,
+    .welcome-popup::after,
+    .welcome-enter::before {
+
+        animation: none !important;
+
+    }
+
+}
