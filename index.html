@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ชื่อเว็บไซต์ -->
+    <title>Boost Rank Valorant by Phatchuu</title>
+
+    <!-- ฟอนต์ Gothic, Gaming และภาษาไทย -->
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Orbitron:wght@400;600;700;900&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- เชื่อมไฟล์ตกแต่งเว็บไซต์ -->
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- ระบบเชื่อม Google Sheets -->
+    <script src="https://www.gstatic.com/charts/loader.js" defer></script>
+
+    <!-- ระบบคำนวณราคา -->
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- แสงเรืองพื้นหลัง -->
+    <div class="ambient-light"></div>
+
+    <main class="container">
+
+        <!-- =====================
+             โลโก้ร้าน
+        ====================== -->
+
+        <header class="header">
+
+            <img
+                src="./logo.png"
+                alt="Boost Rank Valorant by Phatchuu"
+                class="shop-logo"
+                onerror="this.hidden=true; document.getElementById('shop-name').hidden=false"
+            >
+
+            <h1 id="shop-name" class="shop-name" hidden>
+                Boost Rank Valorant by Phatchuu
+            </h1>
+
+        </header>
+
+
+        <!-- =====================
+             ระบบคำนวณราคา
+        ====================== -->
+
+        <section class="calculator">
+
+            <h2 class="section-title">
+                RANK CALCULATOR
+            </h2>
+
+            <p class="subtitle">
+                เลือกแรงค์ที่ต้องการเพื่อเช็กราคา
+            </p>
+
+
+            <!-- ตัวเลือกแรงค์ -->
+
+            <div class="rank-selection">
+
+
+                <!-- แรงค์ปัจจุบัน -->
+
+                <div class="rank-card" id="current-card">
+
+                    <label for="current-rank">
+                        แรงค์ปัจจุบัน
+                    </label>
+
+                    <div class="rank-visual">
+
+                        <!-- รูปแรงค์ปัจจุบัน -->
+                        <img
+                            id="current-icon"
+                            class="rank-icon"
+                            src="./Iron.png"
+                            alt="Iron"
+                        >
+
+                        <span
+                            id="current-fallback"
+                            class="rank-fallback"
+                            hidden
+                        >
+                            IRON
+                        </span>
+
+                    </div>
+
+                    <!-- ชื่อแรงค์ -->
+                    <h3 id="current-name">
+                        IRON 1
+                    </h3>
+
+                    <!-- ช่องเลือกแรงค์ -->
+                    <select id="current-rank" disabled>
+                        <option>กำลังโหลด...</option>
+                    </select>
+
+                </div>
+
+
+                <!-- ลูกศรตรงกลาง -->
+
+                <div class="arrow">
+                    ➜
+                </div>
+
+
+                <!-- แรงค์ที่ต้องการ -->
+
+                <div class="rank-card" id="target-card">
+
+                    <label for="target-rank">
+                        แรงค์ที่ต้องการ
+                    </label>
+
+                    <div class="rank-visual">
+
+                        <!-- รูปแรงค์ปลายทาง -->
+                        <img
+                            id="target-icon"
+                            class="rank-icon"
+                            src="./Radiant.png"
+                            alt="Radiant"
+                        >
+
+                        <span
+                            id="target-fallback"
+                            class="rank-fallback"
+                            hidden
+                        >
+                            RADIANT
+                        </span>
+
+                    </div>
+
+                    <!-- ชื่อแรงค์ -->
+                    <h3 id="target-name">
+                        RADIANT
+                    </h3>
+
+                    <!-- ช่องเลือกแรงค์ -->
+                    <select id="target-rank" disabled>
+                        <option>กำลังโหลด...</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- สถานะการโหลด Google Sheets -->
+
+            <p id="sheet-status" role="status">
+                กำลังโหลดราคาล่าสุด...
+            </p>
+
+
+            <!-- =====================
+                 รายละเอียดราคาต่อขั้น
+            ====================== -->
+
+            <section class="price-details">
+
+                <div class="details-heading">
+
+                    <h3>รายละเอียดราคา</h3>
+
+                    <span id="step-count">
+                        0 ขั้น
+                    </span>
+
+                </div>
+
+
+                <!-- ระบบจะแสดงราคาแต่ละขั้นตรงนี้ -->
+
+                <div id="price-list"></div>
+
+
+                <!-- ราคารวม -->
+
+                <div class="total-section">
+
+                    <p>ราคารวมทั้งหมด</p>
+
+                    <div id="total-price">
+                        —
+                    </div>
+
+                    <span class="price-caption">
+                        ราคาก่อนส่วนลด
+                    </span>
+
+                </div>
+
+
+                <!-- ข้อความส่วนลด -->
+
+                <div
+                    id="discount-message"
+                    class="discount-message"
+                    hidden
+                ></div>
+
+            </section>
+
+
+            <!-- =====================
+                 ช่องทางติดต่อร้าน
+            ====================== -->
+
+            <a
+                id="contact-button"
+                href="https://discord.gg/twYHKVTC"
+                class="contact-button"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                ติดต่อบูสแรงค์
+            </a>
+
+
+            <!-- เงื่อนไขเพิ่มเติม -->
+
+            <p id="notice" class="notice">
+                กรณี ELO ไม่ดี อาจมีส่วนต่างเล็กน้อย
+                และใช้เวลานานขึ้น
+            </p>
+
+        </section>
+
+
+        <!-- ส่วนท้ายเว็บไซต์ -->
+
+        <footer>
+            © Boost Rank Valorant by Phatchuu
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
