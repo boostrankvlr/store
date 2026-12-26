@@ -777,3 +777,303 @@ noscript {
         display: none !important;
     }
 }
+
+
+
+/* =====================================
+   PROMOTION — GOTHIC CRYSTAL
+   แบนเนอร์โปรโมชั่นทรงคริสตัล
+====================================== */
+
+.promotion-banner {
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    margin-top: 22px;
+
+    min-height: 120px;
+    padding: 24px 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    /* กรอบโครเมียมสีม่วง */
+
+    background: linear-gradient(
+        110deg,
+        #7335b4,
+        #f7c9ff,
+        #813eb6,
+        #f7c9ff,
+        #7335b4
+    );
+
+    border: none;
+    border-radius: 0;
+
+    /* ตัดมุมเป็นทรงคริสตัล */
+
+    clip-path: polygon(
+        3% 0,
+        97% 0,
+        100% 20%,
+        100% 80%,
+        97% 100%,
+        3% 100%,
+        0 80%,
+        0 20%
+    );
+
+}
+
+
+/* พื้นหลังด้านในกรอบ */
+
+.promotion-banner::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 2px;
+
+    z-index: -1;
+
+    clip-path: inherit;
+
+    background: radial-gradient(
+        ellipse at center,
+        #531773,
+        #160924 75%
+    );
+
+    box-shadow:
+        inset 0 0 20px #b833ff60;
+
+}
+
+
+/* กล่องข้อความหลัก */
+
+.promotion-content {
+
+    position: relative;
+
+    width: 100%;
+
+    z-index: 2;
+
+}
+
+
+/* หัวข้อโปรโมชั่น */
+
+.promotion-headline {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: baseline;
+
+    flex-wrap: wrap;
+
+    gap: 0 8px;
+
+    line-height: 1.4;
+
+}
+
+
+/* ข้อความยิ่งบูสเยอะ */
+
+.promotion-banner .discount-message {
+
+    margin: 0;
+
+    padding: 0;
+
+    font-size: clamp(18px, 4vw, 29px);
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    color: #f6d6ff;
+
+    text-shadow:
+        0 2px 2px #25053b,
+        0 0 13px #b62ef0;
+
+}
+
+
+/* คำว่ายิ่งคุ้ม — ขนาดใหญ่และเด่นกว่า */
+
+.promotion-highlight {
+
+    font-size: clamp(24px, 5vw, 36px);
+
+    font-weight: 600;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 8px #dc77ff,
+        0 0 24px #ae39ec;
+
+}
+
+
+/* ข้อความรอง บูสหลายขั้นมีส่วนลดให้ */
+
+.promotion-subtitle {
+
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 13px;
+
+    font-weight: 300;
+
+    letter-spacing: 0.3px;
+
+    color: #c6acd9;
+
+    /* ไม่ใส่แสงเรือง เพื่อไม่แย่งหัวข้อหลัก */
+
+    text-shadow: none;
+
+}
+
+
+/* คริสตัลข้างแบนเนอร์ */
+
+.promotion-banner .banner-sparkle {
+
+    position: absolute;
+
+    top: 50%;
+
+    font-size: 40px;
+
+    color: #f3c3ff;
+
+    text-shadow:
+        0 0 8px white,
+        0 0 18px #ca50ff;
+
+    animation:
+        crystalGlow 2.6s infinite alternate;
+
+}
+
+.promotion-banner .banner-sparkle.left {
+
+    left: 12px;
+
+}
+
+.promotion-banner .banner-sparkle.right {
+
+    right: 12px;
+
+    animation-delay: 1.3s;
+
+}
+
+
+@keyframes crystalGlow {
+
+    from {
+
+        opacity: 0.6;
+
+        transform:
+            translateY(-50%)
+            scale(0.85);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(-50%)
+            scale(1.1);
+
+    }
+
+}
+
+
+/* ปรับขนาดสำหรับมือถือ */
+
+@media (max-width: 600px) {
+
+    .promotion-banner {
+
+        padding: 18px 32px;
+
+        min-height: 100px;
+
+    }
+
+    .promotion-banner .discount-message {
+
+        font-size: 19px;
+
+    }
+
+    .promotion-highlight {
+
+        font-size: 24px;
+
+    }
+
+    .promotion-subtitle {
+
+        font-size: 11px;
+
+    }
+
+    .promotion-banner .banner-sparkle {
+
+        font-size: 23px;
+
+    }
+
+    .promotion-banner .banner-sparkle.left {
+
+        left: 7px;
+
+    }
+
+    .promotion-banner .banner-sparkle.right {
+
+        right: 7px;
+
+    }
+
+}
+
+
+/* ลดภาพเคลื่อนไหวตามการตั้งค่าของผู้ใช้ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .promotion-banner .banner-sparkle {
+
+        animation: none !important;
+
+    }
+
+}
+
