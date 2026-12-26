@@ -1531,7 +1531,6 @@ initialize();
 
         // เล่นแอนิเมชันปิด
 
-        popup.classList.add("welcome-closing");
 
         popup.classList.add("welcome-closing");
 
