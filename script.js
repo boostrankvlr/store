@@ -1556,17 +1556,43 @@ initialize();
     }
 
 
-    // =========================================
-    // 24. ปุ่มเข้าสู่หน้าคำนวณราคา
-    // =========================================
+// =========================================
+// รองรับการกดครั้งเดียว
+// ทั้งคอมพิวเตอร์และมือถือ
+// =========================================
 
-    enterButton.addEventListener(
+// รองรับการคลิกปกติ
 
-        "click",
+enterButton.addEventListener(
+    "click",
+    closeWelcomeAnimated
+);
 
-        closeWelcomeAnimated
 
-    );
+// รองรับการสัมผัสหน้าจอมือถือ
+
+enterButton.addEventListener(
+    "pointerup",
+    function (event) {
+
+        if (event.pointerType !== "touch") return;
+
+        const rect =
+            enterButton.getBoundingClientRect();
+
+        if (
+            event.clientX >= rect.left &&
+            event.clientX <= rect.right &&
+            event.clientY >= rect.top &&
+            event.clientY <= rect.bottom
+        ) {
+
+            closeWelcomeAnimated();
+
+        }
+
+    }
+);
 
 
     // รองรับการกด Escape
