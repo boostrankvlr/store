@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 
@@ -171,6 +170,35 @@
                 <!-- แสดงราคาต่อขั้นอัตโนมัติ -->
 
                 <div id="price-list"></div>
+                
+                <!-- ตัวเลือกบริการงานเร่ง +20% -->
+
+                <label class="urgent-option">
+
+               <input type="checkbox" id="urgent-service">
+
+              <div class="urgent-text">
+                ⚡ งานเร่ง / ลัดคิว
+           <small>เพิ่มค่าบริการ 20%</small>
+            </div>
+
+               <span class="urgent-badge">
+               +20%
+             </span>
+
+</label>
+
+<!-- แสดงค่าบริการเพิ่มเติม -->
+
+<div id="urgent-fee-row"
+     class="urgent-fee-row"
+     hidden>
+
+    <span>ค่าบริการงานเร่ง</span>
+
+    <span id="urgent-fee">฿0</span>
+
+</div>
 
 
                 <!-- แสดงราคารวม -->
