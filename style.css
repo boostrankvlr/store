@@ -856,3 +856,94 @@ footer {
     }
 
 }
+
+
+/* ข้อความยิ่งบูสเยอะ ยิ่งคุ้ม */
+
+.discount-message {
+    margin-top: 22px;
+    padding: 16px 10px;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 1px;
+
+    color: #f3ceff;
+
+    background: linear-gradient(
+        110deg,
+        #200d33,
+        #491d68,
+        #200d33
+    );
+
+    border: 1px solid #c36aff;
+    border-radius: 12px;
+
+    text-shadow: 0 0 12px #c74eff;
+
+    box-shadow:
+        0 0 18px #a42bff35,
+        inset 0 0 15px #9d32dd20;
+}
+
+
+/* การันตีทีมงานแรงค์เรเดียนท์ */
+
+.radiant-guarantee {
+    margin-top: 15px;
+    padding: 14px 8px;
+
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+
+    color: #fff0b6;
+
+    background: linear-gradient(
+        110deg,
+        #241333,
+        #38214b,
+        #241333
+    );
+
+    border: 1px solid #e9cc85;
+    border-radius: 12px;
+
+    text-shadow: 0 0 15px #ffd86a;
+
+    box-shadow: 0 0 18px #ffd86a25;
+
+    animation: radiantGlow 2.5s infinite alternate;
+}
+
+@keyframes radiantGlow {
+    from {
+        box-shadow: 0 0 8px #ffd86a20;
+    }
+
+    to {
+        box-shadow: 0 0 24px #ffd86a50;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .discount-message {
+        font-size: 18px;
+    }
+
+    .radiant-guarantee {
+        font-size: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .radiant-guarantee {
+        animation: none;
+    }
+
+}
+
