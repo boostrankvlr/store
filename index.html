@@ -317,64 +317,118 @@
         </p>
 
 
-        <!-- กล่องแนะนำเบราว์เซอร์ -->
+/* =========================================
+   SAFARI & CHROME LOGOS
+========================================== */
 
-        <div class="browser-items">
+.browser-logo {
 
+    display: block;
 
-            <!-- Safari -->
+    width: 56px;
 
-            <div class="browser-item">
+    height: 56px;
 
-                <span class="browser-symbol"
-                      aria-hidden="true">
+    object-fit: contain;
 
-                    🧭
+    margin: 0 auto 8px;
 
-                </span>
+    transition: transform 0.25s ease;
 
-                <strong>
-
-                    SAFARI
-
-                </strong>
-
-                <small>
-
-                    iPhone / iPad
-
-                </small>
-
-            </div>
+}
 
 
-            <!-- Google Chrome -->
+/* แสงฟ้าเรืองรอบโลโก้ Safari */
 
-            <div class="browser-item">
+.safari-logo {
 
-                <span class="browser-symbol"
-                      aria-hidden="true">
+    filter: drop-shadow(
+        0 0 10px #55c8ff70
+    );
 
-                    🌐
-
-                </span>
-
-                <strong>
-
-                    CHROME
-
-                </strong>
-
-                <small>
-
-                    มือถือ / PC
-
-                </small>
-
-            </div>
+}
 
 
-        </div>
+/* แสงนุ่มรอบโลโก้ Chrome */
+
+.chrome-logo {
+
+    filter: drop-shadow(
+        0 0 10px #ffffff40
+    );
+
+}
+
+
+/* เมื่อเอาเมาส์ชี้ */
+
+.browser-item:hover .browser-logo {
+
+    transform: translateY(-4px) scale(1.08);
+
+}
+
+
+/* ปรับกรอบให้ดูหรูขึ้น */
+
+.browser-item {
+
+    background: linear-gradient(
+        145deg,
+        #2c143e,
+        #140c20
+    );
+
+    border: 1px solid #a46bd560;
+
+    transition:
+        border-color 0.25s,
+        box-shadow 0.25s;
+
+}
+
+
+.browser-item:hover {
+
+    border-color: #dfa5ff;
+
+    box-shadow: 0 0 20px #ba55ff35;
+
+}
+
+
+/* รองรับมือถือ */
+
+@media (max-width: 600px) {
+
+    .browser-logo {
+
+        width: 48px;
+
+        height: 48px;
+
+    }
+
+}
+
+
+/* รองรับการตั้งค่าลดการเคลื่อนไหว */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .browser-logo {
+
+        transition: none;
+
+    }
+
+    .browser-item:hover .browser-logo {
+
+        transform: none;
+
+    }
+
+}
 
 
         <!-- ปุ่มคัดลอกลิงก์ -->
