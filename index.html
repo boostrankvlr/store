@@ -4,22 +4,22 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- ชื่อเว็บไซต์ -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Boost Rank Valorant by Phatchuu</title>
 
-    <!-- ฟอนต์ Gothic, Gaming และภาษาไทย -->
-    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Orbitron:wght@400;600;700;900&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- ฟอนต์ Gothic และ Gaming -->
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Orbitron:wght@400;600;700;900&family=Kanit:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
 
-    <!-- เชื่อมไฟล์ตกแต่งเว็บไซต์ -->
+    <!-- ไฟล์ตกแต่งเว็บไซต์ -->
     <link rel="stylesheet" href="./style.css">
 
-    <!-- ระบบเชื่อม Google Sheets -->
-    <script src="https://www.gstatic.com/charts/loader.js" defer></script>
-
-    <!-- ระบบคำนวณราคา -->
+    <!-- ไฟล์เก็บราคาและคำนวณราคา -->
     <script src="./script.js" defer></script>
+
 </head>
 
 <body>
@@ -60,14 +60,11 @@
             </h2>
 
             <p class="subtitle">
-                เลือกแรงค์ที่ต้องการเพื่อเช็กราคา
+                เลือกแรงค์เพื่อคำนวณราคาบูส
             </p>
 
 
-            <!-- ตัวเลือกแรงค์ -->
-
             <div class="rank-selection">
-
 
                 <!-- แรงค์ปัจจุบัน -->
 
@@ -79,11 +76,10 @@
 
                     <div class="rank-visual">
 
-                        <!-- รูปแรงค์ปัจจุบัน -->
                         <img
+                            src="./Iron.png"
                             id="current-icon"
                             class="rank-icon"
-                            src="./Iron.png"
                             alt="Iron"
                         >
 
@@ -97,14 +93,12 @@
 
                     </div>
 
-                    <!-- ชื่อแรงค์ -->
                     <h3 id="current-name">
                         IRON 1
                     </h3>
 
-                    <!-- ช่องเลือกแรงค์ -->
                     <select id="current-rank" disabled>
-                        <option>กำลังโหลด...</option>
+                        <option>เลือกแรงค์</option>
                     </select>
 
                 </div>
@@ -117,7 +111,7 @@
                 </div>
 
 
-                <!-- แรงค์ที่ต้องการ -->
+                <!-- แรงค์เป้าหมาย -->
 
                 <div class="rank-card" id="target-card">
 
@@ -127,11 +121,10 @@
 
                     <div class="rank-visual">
 
-                        <!-- รูปแรงค์ปลายทาง -->
                         <img
+                            src="./Radiant.png"
                             id="target-icon"
                             class="rank-icon"
-                            src="./Radiant.png"
                             alt="Radiant"
                         >
 
@@ -145,26 +138,17 @@
 
                     </div>
 
-                    <!-- ชื่อแรงค์ -->
                     <h3 id="target-name">
                         RADIANT
                     </h3>
 
-                    <!-- ช่องเลือกแรงค์ -->
                     <select id="target-rank" disabled>
-                        <option>กำลังโหลด...</option>
+                        <option>เลือกแรงค์</option>
                     </select>
 
                 </div>
 
             </div>
-
-
-            <!-- สถานะการโหลด Google Sheets -->
-
-            <p id="sheet-status" role="status">
-                กำลังโหลดราคาล่าสุด...
-            </p>
 
 
             <!-- =====================
@@ -184,19 +168,19 @@
                 </div>
 
 
-                <!-- ระบบจะแสดงราคาแต่ละขั้นตรงนี้ -->
+                <!-- แสดงราคาต่อขั้นอัตโนมัติ -->
 
                 <div id="price-list"></div>
 
 
-                <!-- ราคารวม -->
+                <!-- แสดงราคารวม -->
 
                 <div class="total-section">
 
                     <p>ราคารวมทั้งหมด</p>
 
                     <div id="total-price">
-                        —
+                        ฿0
                     </div>
 
                     <span class="price-caption">
@@ -206,19 +190,21 @@
                 </div>
 
 
-                <!-- ข้อความส่วนลด -->
+                <!-- ข้อความสอบถามส่วนลด -->
 
                 <div
                     id="discount-message"
                     class="discount-message"
                     hidden
-                ></div>
+                >
+                    ติดต่อร้านเพื่อสอบถามส่วนลด
+                </div>
 
             </section>
 
 
             <!-- =====================
-                 ช่องทางติดต่อร้าน
+                 ปุ่มติดต่อ Discord
             ====================== -->
 
             <a
@@ -232,10 +218,14 @@
             </a>
 
 
-            <!-- เงื่อนไขเพิ่มเติม -->
+            <!-- =====================
+                 เงื่อนไขบริการ
+            ====================== -->
 
             <p id="notice" class="notice">
-                กรณี ELO ไม่ดี อาจมีส่วนต่างเล็กน้อย
+                กรณี ELO ไม่ดี แพ้มาเยอะ
+                ชนะได้แต้มน้อย แพ้เสียแต้มเยอะ
+                อาจมีส่วนต่างเล็กน้อย
                 และใช้เวลานานขึ้น
             </p>
 
