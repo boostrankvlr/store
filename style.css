@@ -1066,3 +1066,423 @@ footer {
     }
 
 }
+
+
+/* ===================================
+   รูปแรงค์แสดงผลอย่างเสถียร
+=================================== */
+
+.rank-visual {
+    height: 185px;
+    min-height: 185px;
+}
+
+.rank-icon {
+    width: 170px;
+    height: 170px;
+
+    object-fit: contain;
+
+    animation: none;
+    transition: none;
+
+    filter: drop-shadow(
+        0 0 18px var(--rank-color)
+    );
+}
+
+.rank-card {
+    transition: box-shadow 0.25s;
+}
+
+.rank-card:hover {
+    transform: none;
+}
+
+
+/* ===================================
+   แบนเนอร์โปรโมชั่น Gothic Neon
+=================================== */
+
+.promotion-banner {
+    position: relative;
+    overflow: hidden;
+
+    margin-top: 22px;
+    padding: 0 30px;
+
+    border-radius: 12px;
+    border: 1px solid #df8cff;
+
+    background: linear-gradient(
+        100deg,
+        #170923,
+        #54177d,
+        #300c4b,
+        #170923
+    );
+
+    box-shadow:
+        0 0 22px #be38ff55,
+        inset 0 0 15px #d55aff30;
+}
+
+
+/* ตัวอักษรโปรโมชั่น */
+
+.promotion-banner .discount-message {
+    margin: 0;
+    padding: 20px 5px;
+
+    background: none;
+    border: none;
+    box-shadow: none;
+
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: 600;
+    text-align: center;
+
+    color: #f4c8ff;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 15px #dc45ff,
+        0 0 30px #a72cff;
+}
+
+
+/* ประกายดาวทั้งสองด้าน */
+
+.banner-sparkle {
+    position: absolute;
+    top: 50%;
+
+    color: #edb9ff;
+    font-size: 26px;
+
+    text-shadow:
+        0 0 10px #ffffff,
+        0 0 20px #d945ff;
+
+    animation: bannerSparkle 2s infinite alternate;
+}
+
+.banner-sparkle.left {
+    left: 15px;
+}
+
+.banner-sparkle.right {
+    right: 15px;
+    animation-delay: 1s;
+}
+
+@keyframes bannerSparkle {
+
+    from {
+        opacity: 0.4;
+        transform: translateY(-50%) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.2);
+    }
+
+}
+
+
+/* แสงวิ่งผ่านแบนเนอร์ */
+
+.promotion-banner::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -80%;
+
+    width: 40%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff30,
+        transparent
+    );
+
+    transform: skewX(-25deg);
+
+    pointer-events: none;
+
+    animation: promotionShine 4s infinite;
+}
+
+@keyframes promotionShine {
+
+    0% {
+        left: -80%;
+    }
+
+    45%, 100% {
+        left: 150%;
+    }
+
+}
+
+
+/* ===================================
+   แบนเนอร์การันตีทีมงาน Radiant
+=================================== */
+
+.radiant-guarantee {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+
+    margin-top: 18px;
+    padding: 20px;
+
+    border: 1px solid #e5cb85;
+    border-radius: 15px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #674c272c,
+        #1c1027 60%,
+        #100914
+    );
+
+    box-shadow:
+        0 0 25px #ffe09b25,
+        inset 0 0 25px #c7982520;
+}
+
+
+/* รูปแรงค์ Radiant */
+
+.radiant-badge {
+    width: 85px;
+    height: 85px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+
+    filter: drop-shadow(
+        0 0 18px #ffdf8f
+    );
+
+    animation: radiantAura 3s infinite alternate;
+}
+
+@keyframes radiantAura {
+
+    from {
+        filter: drop-shadow(
+            0 0 8px #ffdf8f80
+        );
+    }
+
+    to {
+        filter: drop-shadow(
+            0 0 22px #ffedb5
+        );
+    }
+
+}
+
+.guarantee-content {
+    text-align: center;
+}
+
+.guarantee-title {
+    display: block;
+
+    font-size: 18px;
+    font-weight: 500;
+
+    color: #fff1c7;
+}
+
+
+/* ตัวอักษร RADIANT สีทองเมทัลลิก */
+
+.radiant-title {
+    display: block;
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: clamp(24px, 5vw, 42px);
+    font-weight: 900;
+    letter-spacing: 3px;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff 5%,
+        #fff1b4 35%,
+        #d4a347 65%,
+        #f9e7ad 95%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(
+        0 0 10px #ffd77d60
+    );
+}
+
+
+/* ===================================
+   ปุ่มติดต่อ Discord
+=================================== */
+
+.contact-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 18px 20px;
+
+    background: linear-gradient(
+        110deg,
+        #6323b3,
+        #962cdb,
+        #cd39db
+    );
+
+    border: 1px solid #f0b7ff;
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 25px #b737ff55,
+        inset 0 1px 2px #ffffff44;
+}
+
+
+/* โลโก้ Discord */
+
+.discord-icon {
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+
+    filter: drop-shadow(
+        0 0 7px #ffffff50
+    );
+}
+
+.contact-text {
+    text-align: left;
+}
+
+.contact-text span {
+    display: block;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    color: white;
+}
+
+.contact-text small {
+    display: block;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+
+    letter-spacing: 1px;
+    color: #f0cdff;
+}
+
+
+/* ===================================
+   การแสดงผลบนมือถือ
+=================================== */
+
+@media (max-width: 600px) {
+
+    .rank-visual {
+        height: 110px;
+        min-height: 110px;
+    }
+
+    .rank-icon {
+        width: 105px;
+        height: 105px;
+    }
+
+    .promotion-banner {
+        padding: 0 25px;
+    }
+
+    .banner-sparkle {
+        font-size: 19px;
+    }
+
+    .banner-sparkle.left {
+        left: 8px;
+    }
+
+    .banner-sparkle.right {
+        right: 8px;
+    }
+
+    .promotion-banner .discount-message {
+        font-size: 21px;
+    }
+
+    .radiant-guarantee {
+        padding: 16px 10px;
+        gap: 12px;
+    }
+
+    .radiant-badge {
+        width: 60px;
+        height: 60px;
+    }
+
+    .guarantee-title {
+        font-size: 14px;
+    }
+
+    .radiant-title {
+        font-size: 25px;
+        letter-spacing: 2px;
+    }
+
+    .discord-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .contact-text span {
+        font-size: 15px;
+    }
+
+    .contact-text small {
+        font-size: 8px;
+    }
+
+}
+
+
+/* ลดภาพเคลื่อนไหวตามการตั้งค่าผู้ใช้ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .banner-sparkle,
+    .radiant-badge,
+    .promotion-banner::after {
+        animation: none !important;
+    }
+
+}
+
