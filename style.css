@@ -1521,3 +1521,281 @@ body.welcome-open {
     }
 
 }
+
+/* =========================================
+   MYSTIC SMOKE EFFECT
+   ลูกหมอกม่วง ชมพู ฟ้าพาสเทล
+========================================== */
+
+.mystic-smoke {
+
+    position: absolute;
+
+    width: 230px;
+
+    height: 230px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 20%,
+            #eee9ffbb,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 75% 70%,
+            #8eafff,
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 15% 75%,
+            #e49de9,
+            transparent 60%
+        ),
+        #9c87cf;
+
+    box-shadow:
+        0 0 20px #b399ff60,
+        0 0 50px #aa72ff30,
+        inset 0 0 35px #ffffff50;
+
+    animation: mysticFloat 12s ease-in-out infinite;
+
+}
+
+
+/* ชั้นหมอกภายในลูกพลังงาน */
+
+.mystic-smoke::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -20%;
+
+    border-radius: 40%;
+
+    background:
+        radial-gradient(
+            ellipse at 30% 35%,
+            #e7dcffbb,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 72% 72%,
+            #e8a4e7aa,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 40% 80%,
+            #b9d9ff99,
+            transparent 45%
+        );
+
+    animation: mysticRotate 24s linear infinite;
+
+}
+
+
+/* แสงประกายดาวภายในลูกหมอก */
+
+.mystic-smoke::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 25% 30%,
+            white 0 2px,
+            transparent 5px
+        ),
+        radial-gradient(
+            circle at 70% 20%,
+            white 0 2px,
+            transparent 5px
+        ),
+        radial-gradient(
+            circle at 60% 75%,
+            #fff4ff 0 2px,
+            transparent 5px
+        ),
+        radial-gradient(
+            circle at 30% 65%,
+            #e7dcff 0 2px,
+            transparent 4px
+        );
+
+}
+
+
+/* =========================================
+   ตำแหน่งลูกหมอกด้านซ้าย
+========================================== */
+
+.smoke-left {
+
+    top: 18%;
+
+    left: -65px;
+
+    opacity: 0.45;
+
+}
+
+
+/* =========================================
+   ตำแหน่งลูกหมอกด้านขวา
+========================================== */
+
+.smoke-right {
+
+    right: -70px;
+
+    top: 62%;
+
+    width: 260px;
+
+    height: 260px;
+
+    opacity: 0.35;
+
+    animation-delay: -6s;
+
+}
+
+
+/* =========================================
+   ลูกหมอกภายใน Welcome Popup
+========================================== */
+
+.smoke-popup {
+
+    top: 20px;
+
+    right: -50px;
+
+    width: 150px;
+
+    height: 150px;
+
+    opacity: 0.35;
+
+    z-index: 0;
+
+}
+
+
+.welcome-popup > :not(.smoke-popup) {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* =========================================
+   การเคลื่อนไหวลอยขึ้นลง
+========================================== */
+
+@keyframes mysticFloat {
+
+    0%, 100% {
+
+        transform: translateY(0) rotate(-5deg);
+
+    }
+
+    50% {
+
+        transform: translateY(-28px) rotate(5deg);
+
+    }
+
+}
+
+
+/* การหมุนของหมอกภายใน */
+
+@keyframes mysticRotate {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* =========================================
+   ปรับขนาดสำหรับมือถือ
+========================================== */
+
+@media (max-width: 600px) {
+
+    .smoke-left {
+
+        width: 120px;
+
+        height: 120px;
+
+        left: -50px;
+
+        opacity: 0.3;
+
+    }
+
+    .smoke-right {
+
+        width: 140px;
+
+        height: 140px;
+
+        right: -65px;
+
+        opacity: 0.25;
+
+    }
+
+    .smoke-popup {
+
+        width: 100px;
+
+        height: 100px;
+
+        right: -30px;
+
+    }
+
+}
+
+
+/* ลดเอฟเฟกต์ตามการตั้งค่าของผู้ใช้ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mystic-smoke,
+    .mystic-smoke::before {
+
+        animation: none;
+
+    }
+
+}
