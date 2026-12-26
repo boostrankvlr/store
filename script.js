@@ -1,119 +1,94 @@
-
-// =========================================================
+// =====================================================
 // BOOST RANK VALORANT BY PHATCHUU
-// ระบบคำนวณราคาและเอฟเฟกต์เว็บไซต์
-// =========================================================
+// SMOOTH & STABLE VERSION
+// =====================================================
 
 "use strict";
 
 
-// =========================================================
-// 01. ตารางราคาบูสแรงค์ทั้งหมด
-//
-// คิดราคาตามแรงค์ที่เลื่อนขึ้นไปถึง
-// เช่น Diamond 3 → Ascendant 1 = 300 บาท
-//
-// หากต้องการปรับราคาในอนาคต
-// ให้แก้ตัวเลขในส่วนนี้ได้เลย
-// =========================================================
+// =====================================================
+// 01. ตารางราคาบูสแรงค์
+// ปรับราคาได้จากส่วนนี้
+// =====================================================
 
 const prices = {
 
-    // IRON
     "Iron 1": 25,
     "Iron 2": 30,
     "Iron 3": 35,
 
-    // BRONZE
     "Bronze 1": 40,
     "Bronze 2": 45,
     "Bronze 3": 60,
 
-    // SILVER
     "Silver 1": 65,
     "Silver 2": 70,
     "Silver 3": 75,
 
-    // GOLD
     "Gold 1": 80,
     "Gold 2": 85,
     "Gold 3": 90,
 
-    // PLATINUM
     "Platinum 1": 95,
     "Platinum 2": 105,
     "Platinum 3": 115,
 
-    // DIAMOND
     "Diamond 1": 150,
     "Diamond 2": 200,
     "Diamond 3": 250,
 
-    // ASCENDANT
     "Ascendant 1": 300,
     "Ascendant 2": 350,
     "Ascendant 3": 400,
 
-    // IMMORTAL
     "Immortal 1": 400,
     "Immortal 2": 500,
     "Immortal 3": 600
 
-    // RADIANT ให้ติดต่อสอบถามราคา
-
 };
 
 
-// =========================================================
-// 02. ตั้งค่าร้าน
-//
-// สามารถแก้ชื่อร้าน ลิงก์ Discord
-// ข้อความโปรโมชั่น และค่าบริการงานเร่งได้
-// =========================================================
+// =====================================================
+// 02. ตั้งค่าข้อมูลร้าน
+// =====================================================
 
 const settings = {
 
-    shopName:
-        "Boost Rank Valorant by Phatchuu",
+    shopName: "Boost Rank Valorant by Phatchuu",
 
-    discord:
-        "https://discord.gg/twYHKVTC",
+    discord: "https://discord.gg/twYHKVTC",
 
-    // ค่าบริการงานเร่ง 20%
+    // งานเร่ง 20%
 
     urgentRate: 0.20,
 
-    // ข้อความโปรโมชั่น
+    // โปรโมชั่นร้าน
 
-discountMessage:
-    "ยิ่งบูสเยอะ",
+    discountMessage: "ยิ่งบูสเยอะ",
 
-    // เงื่อนไขการให้บริการ
+    // เงื่อนไขบริการ
 
     notice:
         "กรณี ELO ไม่ดี แพ้มาเยอะ ชนะได้แต้มน้อย แพ้เสียแต้มเยอะ อาจมีส่วนต่างเล็กน้อยและใช้เวลานานขึ้น",
 
-    // แรงค์เริ่มต้นเมื่อเปิดเว็บไซต์
+    // แรงค์เริ่มต้น
 
     defaultCurrent: "Iron 1",
 
     defaultTarget: "Iron 2",
 
-    // จำนวนประกายดาวฝั่งแรงค์ที่ต้องการ
+    // จำนวนประกายเอฟเฟกต์
 
     targetParticlesDesktop: 26,
 
-    targetParticlesMobile: 14
+    targetParticlesMobile: 12
 
 };
 
 
-// =========================================================
-// 03. ลำดับแรงค์ทั้งหมด
-//
-// เรียงจากแรงค์ต่ำสุดไปสูงสุด
-// ไม่ควรเปลี่ยนลำดับในส่วนนี้
-// =========================================================
+// =====================================================
+// 03. จัดเรียงแรงค์ทั้งหมด
+// =====================================================
 
 const tiers = [
 
@@ -128,6 +103,7 @@ const tiers = [
 
 ];
 
+
 const ranks = tiers.flatMap(tier => [
 
     tier + " 1",
@@ -137,12 +113,9 @@ const ranks = tiers.flatMap(tier => [
 ]).concat("Radiant");
 
 
-// =========================================================
-// 04. สีเรืองแสงและรูปแรงค์
-//
-// สามารถเปลี่ยนสีของแต่ละแรงค์ได้
-// ชื่อรูปต้องตรงกับไฟล์ใน GitHub
-// =========================================================
+// =====================================================
+// 04. สีประจำแรงค์
+// =====================================================
 
 const rankColors = {
 
@@ -167,6 +140,10 @@ const rankColors = {
 };
 
 
+// =====================================================
+// 05. รูปภาพแรงค์จาก GitHub
+// =====================================================
+
 const rankImages = {
 
     Iron: "./Iron.png",
@@ -190,20 +167,14 @@ const rankImages = {
 };
 
 
-// รองรับชื่อไฟล์ Radiant ที่สะกดไว้เดิม
-
 const radiantFallbackPath = "./Radaint.png";
 
 
-// =========================================================
-// 05. เชื่อมกับองค์ประกอบใน index.html
-//
-// ใช้ ID เดิมทั้งหมด
-// ไม่ควรเปลี่ยนชื่อ ID โดยไม่แก้ HTML
-// =========================================================
+// =====================================================
+// 06. เชื่อมองค์ประกอบ HTML
+// =====================================================
 
-const byId = id =>
-    document.getElementById(id);
+const byId = id => document.getElementById(id);
 
 
 const currentSelect = byId("current-rank");
@@ -224,8 +195,6 @@ const urgentFeeRow = byId("urgent-fee-row");
 
 const urgentFeeAmount = byId("urgent-fee");
 
-
-// องค์ประกอบแสดงแรงค์ทั้งสองฝั่ง
 
 const displays = {
 
@@ -260,12 +229,9 @@ const displays = {
 };
 
 
-// =========================================================
-// 06. ฟังก์ชันพื้นฐาน
-//
-// getTier: แยกชื่อระดับแรงค์
-// formatPrice: จัดรูปแบบตัวเลขราคา
-// =========================================================
+// =====================================================
+// 07. ระบบจัดรูปแบบข้อมูล
+// =====================================================
 
 function getTier(rank) {
 
@@ -287,16 +253,12 @@ function formatPrice(price) {
 }
 
 
-// =========================================================
-// 07. ระบบคำนวณราคาบูสแรงค์
-//
-// คิดราคาตามแรงค์ที่เลื่อนขึ้นไปถึง
-// รองรับงานเร่ง +20%
-// Radiant จะให้สอบถามราคา
-//
-// คำนวณเงินในหน่วยสตางค์
-// เพื่อให้ตัวเลขทศนิยมแม่นยำ
-// =========================================================
+// =====================================================
+// 08. ระบบคำนวณราคาบูส
+
+// คิดตามแรงค์ที่เลื่อนขึ้นไปถึง
+// Diamond 3 → Ascendant 1 = 300 บาท
+// =====================================================
 
 function getQuote(currentRank, targetRank, isUrgent) {
 
@@ -304,8 +266,6 @@ function getQuote(currentRank, targetRank, isUrgent) {
 
     const end = ranks.indexOf(targetRank);
 
-
-    // ตรวจสอบว่าเลือกแรงค์ถูกต้อง
 
     if (start < 0 || end <= start) {
 
@@ -321,8 +281,6 @@ function getQuote(currentRank, targetRank, isUrgent) {
     let requiresQuote = false;
 
 
-    // คำนวณราคาแต่ละขั้น
-
     for (let i = start; i < end; i++) {
 
         const fromRank = ranks[i];
@@ -331,8 +289,6 @@ function getQuote(currentRank, targetRank, isUrgent) {
 
         const listed = prices[toRank];
 
-
-        // คิดราคาของแรงค์ปลายทางในแต่ละขั้น
 
         const price =
 
@@ -347,8 +303,6 @@ function getQuote(currentRank, targetRank, isUrgent) {
             : listed;
 
 
-        // บันทึกรายละเอียดของแต่ละขั้น
-
         rows.push({
 
             fromRank,
@@ -359,8 +313,6 @@ function getQuote(currentRank, targetRank, isUrgent) {
 
         });
 
-
-        // รวมราคา
 
         if (price === null) {
 
@@ -386,8 +338,6 @@ function getQuote(currentRank, targetRank, isUrgent) {
         : 0;
 
 
-    // ส่งผลลัพธ์ไปแสดงบนเว็บไซต์
-
     return {
 
         rows,
@@ -408,12 +358,9 @@ function getQuote(currentRank, targetRank, isUrgent) {
 }
 
 
-// =========================================================
-// 08. สร้างรายการตัวเลือกแรงค์
-//
-// ไม่อนุญาตให้เลือกแรงค์ปลายทาง
-// ที่ต่ำกว่าหรือเท่ากับแรงค์ปัจจุบัน
-// =========================================================
+// =====================================================
+// 09. สร้างตัวเลือกแรงค์
+// =====================================================
 
 function buildOptions(select, options) {
 
@@ -440,15 +387,14 @@ function buildOptions(select, options) {
 }
 
 
-// สร้างแรงค์ปัจจุบัน
-
 function loadCurrentRanks() {
 
-    // ไม่แสดง Radiant เป็นแรงค์ต้นทาง
-
     buildOptions(
+
         currentSelect,
+
         ranks.slice(0, -1)
+
     );
 
 
@@ -463,8 +409,6 @@ function loadCurrentRanks() {
 
 }
 
-
-// สร้างแรงค์เป้าหมาย
 
 function loadTargetRanks(
     preferred = targetSelect.value
@@ -481,9 +425,6 @@ function loadTargetRanks(
     buildOptions(targetSelect, available);
 
 
-    // หากแรงค์เป้าหมายเดิมยังเลือกได้
-    // ให้ใช้แรงค์เดิมต่อไป
-
     targetSelect.value =
 
         available.includes(preferred)
@@ -495,131 +436,131 @@ function loadTargetRanks(
 }
 
 
-// =========================================================
-// 09. โหลดรูปแรงค์ล่วงหน้า
-//
-// เก็บรูปทุกแรงค์ไว้ใน Cache
-// ลดอาการโหลดช้าและรูปกระพริบ
-// =========================================================
+// =====================================================
+// 10. ระบบโหลดรูปแรงค์แบบประหยัดหน่วยความจำ
+
+// ไม่โหลดรูปแรงค์ทั้ง 9 รูปพร้อมกัน
+// เก็บรูปที่เพิ่งใช้งานไว้สูงสุด 4 รายการ
+// =====================================================
 
 const rankImageCache = new Map();
 
 
-function preloadRankImages() {
-
-    for (
-        const [tier, path]
-        of Object.entries(rankImages)
-    ) {
-
-        // ไม่โหลดรูปซ้ำ
-
-        if (rankImageCache.has(tier)) {
-
-            continue;
-
-        }
+function preloadRankImages(tier = "Iron") {
 
 
-        const picture = new Image();
+    // ใช้รูปที่โหลดไว้แล้ว
+
+    if (rankImageCache.has(tier)) {
+
+        const entry = rankImageCache.get(tier);
+
+        rankImageCache.delete(tier);
+
+        rankImageCache.set(tier, entry);
+
+        return entry;
+
+    }
 
 
-        const entry = {
+    const path = rankImages[tier];
 
-            picture,
+    if (!path) return;
 
-            ready: null,
 
-            loaded: false
+    const picture = new Image();
+
+    picture.decoding = "async";
+
+
+    const entry = {
+
+        picture,
+
+        ready: null,
+
+        loaded: false
+
+    };
+
+
+    let triedFallback = false;
+
+
+    entry.ready = new Promise(resolve => {
+
+
+        picture.onload = () => {
+
+            entry.loaded =
+                picture.naturalWidth > 0;
+
+            resolve(entry.loaded);
 
         };
 
 
-        let triedFallback = false;
+        picture.onerror = () => {
 
 
-        entry.ready = new Promise(resolve => {
+            if (
+                tier === "Radiant" &&
+                !triedFallback
+            ) {
+
+                triedFallback = true;
+
+                picture.src = radiantFallbackPath;
+
+                return;
+
+            }
 
 
-            // เมื่อรูปโหลดสำเร็จ
+            entry.loaded = false;
 
-            picture.onload = async () => {
+            if (rankImageCache.get(tier) === entry) {
 
-                try {
+                rankImageCache.delete(tier);
 
-                    if (
-                        typeof picture.decode
-                        === "function"
-                    ) {
+            }
 
-                        await picture.decode();
+            resolve(false);
 
-                    }
-
-                } catch {
-
-                    // ยังสามารถแสดงรูปได้
-                    // หากโหลดรูปสำเร็จ
-
-                }
+        };
 
 
-                entry.loaded =
-                    picture.naturalWidth > 0;
+    });
 
 
-                resolve(entry.loaded);
-
-            };
+    rankImageCache.set(tier, entry);
 
 
-            // กรณีรูปโหลดไม่ได้
+    // จำกัดจำนวนรูปที่เก็บไว้
 
-            picture.onerror = () => {
+    if (rankImageCache.size > 4) {
 
-                if (
-                    tier === "Radiant"
-                    && !triedFallback
-                ) {
+        rankImageCache.delete(
 
-                    triedFallback = true;
+            rankImageCache.keys().next().value
 
-                    picture.src =
-                        radiantFallbackPath;
-
-                    return;
-
-                }
-
-
-                entry.loaded = false;
-
-                resolve(false);
-
-            };
-
-
-            picture.src = path;
-
-        });
-
-
-        rankImageCache.set(tier, entry);
+        );
 
     }
+
+
+    picture.src = path;
+
+    return entry;
 
 }
 
 
-// =========================================================
-// 10. เปลี่ยนรูปแรงค์และสีเรืองแสง
-//
-// ไม่โหลดรูปใหม่หากเป็นแรงค์ระดับเดียวกัน
-// เช่น Diamond 1 → Diamond 2
-//
-// ป้องกันภาพเก่ากลับมาแสดงผิดแรงค์
-// เมื่อลูกค้ากดเลือกเร็ว ๆ
-// =========================================================
+// =====================================================
+// 11. ระบบเปลี่ยนรูปแรงค์
+// ป้องกันรูปผิดแรงค์เมื่อกดเลือกเร็ว ๆ
+// =====================================================
 
 function updateRankDisplay(type, rank) {
 
@@ -644,8 +585,6 @@ function updateRankDisplay(type, rank) {
     const requestId = ++display.requestId;
 
 
-    // เปลี่ยนชื่อแรงค์ทันที
-
     name.textContent = rank.toUpperCase();
 
     image.alt = rank;
@@ -653,7 +592,7 @@ function updateRankDisplay(type, rank) {
     fallback.textContent = tier.toUpperCase();
 
 
-    // เปลี่ยนสีเอฟเฟกต์ตามแรงค์
+    // เปลี่ยนสีตามแรงค์
 
     card.style.setProperty(
 
@@ -664,7 +603,7 @@ function updateRankDisplay(type, rank) {
     );
 
 
-    // หากเป็นรูปแรงค์เดิม ไม่ต้องโหลดซ้ำ
+    // หากเป็นรูปแรงค์เดิม ไม่โหลดซ้ำ
 
     if (
 
@@ -683,12 +622,11 @@ function updateRankDisplay(type, rank) {
     }
 
 
-    // ใช้รูปจาก HTML หากโหลดเสร็จแล้ว
+    // ใช้รูปต้นฉบับหากโหลดเสร็จแล้ว
 
     if (
 
-        image.getAttribute("src")
-            === rankImages[tier] &&
+        image.getAttribute("src") === rankImages[tier] &&
 
         image.complete &&
 
@@ -707,27 +645,24 @@ function updateRankDisplay(type, rank) {
     }
 
 
-    // เรียกรูปที่โหลดไว้ล่วงหน้า
+    // โหลดเฉพาะรูปแรงค์ที่เลือก
 
-    const cached = rankImageCache.get(tier);
+    const cached = preloadRankImages(tier);
 
 
     function showImage() {
 
-        // ป้องกันรูปผิดแรงค์
 
-        if (
-            display.requestId !== requestId
-        ) {
+        // ป้องกันรูปเก่ากลับมาแสดงผิดแรงค์
+
+        if (display.requestId !== requestId) {
 
             return;
 
         }
 
 
-        if (
-            image.src !== cached.picture.src
-        ) {
+        if (image.src !== cached.picture.src) {
 
             image.src = cached.picture.src;
 
@@ -743,18 +678,13 @@ function updateRankDisplay(type, rank) {
     }
 
 
-    // หากโหลดรูปเสร็จแล้ว แสดงทันที
-
     if (
 
         cached?.loaded ||
 
         (
-
             cached?.picture.complete &&
-
             cached.picture.naturalWidth > 0
-
         )
 
     ) {
@@ -766,7 +696,7 @@ function updateRankDisplay(type, rank) {
     }
 
 
-    // ใช้ชื่อแรงค์แทนชั่วคราวหากรูปยังไม่พร้อม
+    // แสดงชื่อแรงค์ชั่วคราวระหว่างโหลดรูป
 
     image.hidden = true;
 
@@ -786,12 +716,9 @@ function updateRankDisplay(type, rank) {
 }
 
 
-// =========================================================
-// 11. สร้างรายการราคาแต่ละขั้น
-//
-// แสดงรูปแรงค์ ชื่อแรงค์ต้นทาง
-// ชื่อแรงค์ปลายทาง และราคาของขั้นนั้น
-// =========================================================
+// =====================================================
+// 12. สร้างรายการราคาต่อขั้น
+// =====================================================
 
 function createPriceRow({
 
@@ -804,13 +731,10 @@ function createPriceRow({
 }) {
 
 
-    const row =
-        document.createElement("div");
+    const row = document.createElement("div");
 
     row.className = "price-row";
 
-
-    // กล่องชื่อแรงค์
 
     const nameContainer =
         document.createElement("div");
@@ -820,8 +744,7 @@ function createPriceRow({
 
     // รูปแรงค์ขนาดเล็ก
 
-    const icon =
-        document.createElement("img");
+    const icon = document.createElement("img");
 
     icon.className = "step-icon";
 
@@ -829,8 +752,8 @@ function createPriceRow({
 
     icon.decoding = "async";
 
+    icon.loading = "lazy";
 
-    // หากรูปโหลดไม่ได้ ให้ซ่อนรูปนั้น
 
     icon.onerror = () => {
 
@@ -851,23 +774,17 @@ function createPriceRow({
         : rankImages[tier];
 
 
-    // ข้อความชื่อแรงค์
-
-    const label =
-        document.createElement("span");
-
+    const label = document.createElement("span");
 
     label.textContent =
+
         fromRank + " → " + toRank;
 
 
     nameContainer.append(icon, label);
 
 
-    // ราคาของแรงค์ขั้นนั้น
-
-    const amount =
-        document.createElement("span");
+    const amount = document.createElement("span");
 
     amount.className = "step-price";
 
@@ -887,14 +804,10 @@ function createPriceRow({
 }
 
 
-// =========================================================
-// 12. แสดงรายละเอียดราคาและราคารวม
-//
-// เปลี่ยนรูปและรายการราคาเฉพาะเมื่อเปลี่ยนแรงค์
-//
-// หากติ๊กงานเร่ง จะอัปเดตเฉพาะเรื่องราคา
-// ไม่สร้างรายการหรือโหลดรูปใหม่ทั้งหมด
-// =========================================================
+// =====================================================
+// 13. อัปเดตราคารวม
+// ไม่สร้างรูปใหม่เมื่อกดงานเร่ง
+// =====================================================
 
 let lastRouteKey = "";
 
@@ -919,15 +832,13 @@ function calculatePrice() {
     );
 
 
-    // แสดงโปรโมชั่นตลอดทุกจำนวนขั้น
-
     discountMessage.hidden = false;
 
     discountMessage.textContent =
         settings.discountMessage;
 
 
-    // หากยังเลือกแรงค์ไม่ถูกต้อง
+    // กรณีเลือกแรงค์ไม่ถูกต้อง
 
     if (!quote) {
 
@@ -951,7 +862,7 @@ function calculatePrice() {
     const routeKey = current + "|" + target;
 
 
-    // อัปเดตรูปและรายการราคาเฉพาะเมื่อแรงค์เปลี่ยน
+    // เปลี่ยนรายการต่อเมื่อเปลี่ยนแรงค์
 
     if (routeKey !== lastRouteKey) {
 
@@ -968,7 +879,9 @@ function calculatePrice() {
         for (const row of quote.rows) {
 
             fragment.appendChild(
+
                 createPriceRow(row)
+
             );
 
         }
@@ -986,7 +899,7 @@ function calculatePrice() {
     }
 
 
-    // แสดงค่าบริการงานเร่ง
+    // งานเร่ง
 
     urgentFeeRow.hidden = !isUrgent;
 
@@ -1000,7 +913,7 @@ function calculatePrice() {
         : "+" + formatPrice(quote.urgentFee);
 
 
-    // แสดงราคารวมสุดท้าย
+    // ราคารวมทั้งหมด
 
     totalPrice.textContent =
 
@@ -1013,27 +926,31 @@ function calculatePrice() {
 }
 
 
-// =========================================================
-// 13. เอฟเฟกต์แรงค์ปัจจุบัน
-//
-// ใช้แสงเรืองและประกายดาวสองดวง
-// ไม่อลังการเท่าฝั่งแรงค์ที่ต้องการ
-//
-// เอฟเฟกต์ควบคุมด้วย style.css
-// =========================================================
-
-let currentEffectTimer;
-
+// =====================================================
+// 14. รองรับผู้ใช้ที่ตั้งค่าลดการเคลื่อนไหว
+// =====================================================
 
 function reducedMotion() {
 
-    return window.matchMedia(
+    return Boolean(
 
-        "(prefers-reduced-motion: reduce)"
+        window.matchMedia &&
 
-    ).matches;
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+
+    );
 
 }
+
+
+// =====================================================
+// 15. เอฟเฟกต์แรงค์ปัจจุบัน
+// แสงเรืองแบบเบา ๆ
+// =====================================================
+
+let currentEffectTimer;
 
 
 function playCurrentEffect() {
@@ -1041,14 +958,11 @@ function playCurrentEffect() {
     const card = displays.current.card;
 
 
-    // ล้างเอฟเฟกต์เก่าเมื่อกดเปลี่ยนแรงค์ซ้ำ
-
     clearTimeout(currentEffectTimer);
+
 
     card.classList.remove("soft-glow");
 
-
-    // รองรับผู้ใช้ที่ตั้งค่าลดการเคลื่อนไหว
 
     if (reducedMotion()) {
 
@@ -1057,14 +971,11 @@ function playCurrentEffect() {
     }
 
 
-    // เริ่มแอนิเมชันใหม่
-
     void card.offsetWidth;
+
 
     card.classList.add("soft-glow");
 
-
-    // ลบเอฟเฟกต์หลังเล่นจบ
 
     currentEffectTimer = setTimeout(() => {
 
@@ -1075,20 +986,10 @@ function playCurrentEffect() {
 }
 
 
-// =========================================================
-// 14. เอฟเฟกต์แรงค์ที่ต้องการ
-//
-// RANK ASCENSION
-//
-// - แสงระเบิดพลังงาน
-// - วงแหวนพลังงาน 2 ชั้น
-// - ประกายดาว
-// - ผีเสื้อ
-// - สีเปลี่ยนตามแรงค์
-//
-// ลดจำนวนประกายบนมือถือ
-// และลบเอฟเฟกต์เมื่อเล่นเสร็จ
-// =========================================================
+// =====================================================
+// 16. เอฟเฟกต์แรงค์เป้าหมาย
+// ประกายดาว วงแหวน และผีเสื้อ
+// =====================================================
 
 let targetEffectTimer;
 
@@ -1098,10 +999,10 @@ function playRankEffect() {
     const card = displays.target.card;
 
 
-    // ลบ Timer และเอฟเฟกต์เดิม
-
     clearTimeout(targetEffectTimer);
 
+
+    // ลบเอฟเฟกต์เก่าก่อนสร้างใหม่
 
     card.querySelectorAll(".rank-burst")
 
@@ -1118,44 +1019,39 @@ function playRankEffect() {
     }
 
 
-    // เริ่มแอนิเมชันของกรอบแรงค์
-
     void card.offsetWidth;
+
 
     card.classList.add("power-up");
 
 
-    // สร้างกล่องสำหรับเอฟเฟกต์
-
-    const effect =
-        document.createElement("div");
+    const effect = document.createElement("div");
 
     effect.className = "rank-burst";
 
     effect.setAttribute("aria-hidden", "true");
 
 
-    // แสงระเบิดพลังงาน
+    // แสงแฟลช
 
-    const flash =
-        document.createElement("div");
+    const flash = document.createElement("div");
 
     flash.className = "rank-flash";
 
     effect.appendChild(flash);
 
 
-    // วงแหวนพลังงาน 2 ชั้น
+    // วงแหวนเวทมนตร์
 
     for (let i = 0; i < 2; i++) {
 
-        const ring =
-            document.createElement("div");
+
+        const ring = document.createElement("div");
 
         ring.className = "magic-ring";
 
-
         ring.style.animationDelay =
+
             i * 0.12 + "s";
 
 
@@ -1164,8 +1060,7 @@ function playRankEffect() {
     }
 
 
-    // จำนวนประกาย
-    // มือถือ 14 ดวง / คอมพิวเตอร์ 26 ดวง
+    // ลดจำนวนอนุภาคบนมือถือ
 
     const particleCount =
 
@@ -1175,8 +1070,6 @@ function playRankEffect() {
 
         : settings.targetParticlesDesktop;
 
-
-    // รูปแบบประกายดาวและผีเสื้อ
 
     const symbols = [
 
@@ -1197,6 +1090,7 @@ function playRankEffect() {
 
 
         const particle =
+
             document.createElement("span");
 
 
@@ -1204,16 +1098,17 @@ function playRankEffect() {
 
 
         particle.textContent =
+
             symbols[i % symbols.length];
 
 
-        // ทิศทางและระยะการกระจาย
-
         const angle =
+
             Math.PI * 2 * i / particleCount;
 
 
         const distance =
+
             50 + Math.random() * 100;
 
 
@@ -1235,8 +1130,6 @@ function playRankEffect() {
         );
 
 
-        // การหมุนของประกาย
-
         particle.style.setProperty(
 
             "--rotation",
@@ -1245,8 +1138,6 @@ function playRankEffect() {
 
         );
 
-
-        // ขนาดประกายแบบสุ่ม
 
         particle.style.setProperty(
 
@@ -1257,8 +1148,6 @@ function playRankEffect() {
         );
 
 
-        // ระยะเวลาแสดงผล
-
         particle.style.setProperty(
 
             "--particle-duration",
@@ -1267,8 +1156,6 @@ function playRankEffect() {
 
         );
 
-
-        // เวลาหน่วงของแต่ละประกาย
 
         particle.style.setProperty(
 
@@ -1284,13 +1171,10 @@ function playRankEffect() {
     }
 
 
-    // แสดงเอฟเฟกต์บนการ์ดแรงค์
-
     card.appendChild(effect);
 
 
-    // ลบเอฟเฟกต์หลังจบ 1.4 วินาที
-    // ป้องกันเอฟเฟกต์สะสมจนเว็บไซต์หน่วง
+    // ลบเอฟเฟกต์เมื่อเล่นเสร็จ
 
     targetEffectTimer = setTimeout(() => {
 
@@ -1303,32 +1187,32 @@ function playRankEffect() {
 }
 
 
-// =========================================================
-// 15. ตั้งค่าข้อมูลร้านบนเว็บไซต์
-//
-// ชื่อร้าน ช่องทางติดต่อ
-// โปรโมชั่น และเงื่อนไขบริการ
-// =========================================================
+// =====================================================
+// 17. โหลดข้อมูลร้าน
+// =====================================================
 
 function loadShopSettings() {
-
 
     document.title = settings.shopName;
 
 
     byId("shop-name").textContent =
+
         settings.shopName;
 
 
     byId("contact-button").href =
+
         settings.discord;
 
 
     byId("notice").textContent =
+
         settings.notice;
 
 
     discountMessage.textContent =
+
         settings.discountMessage;
 
 
@@ -1337,20 +1221,14 @@ function loadShopSettings() {
 }
 
 
-// =========================================================
-// 16. ตรวจจับการเปลี่ยนแรงค์และงานเร่ง
-//
-// ฝั่งปัจจุบัน: เอฟเฟกต์เบา
-// ฝั่งเป้าหมาย: เอฟเฟกต์จัดเต็ม
-// งานเร่ง: อัปเดตเฉพาะราคา
-//
-// ทุกเหตุการณ์จะถูกสร้างเพียงครั้งเดียว
-// =========================================================
+// =====================================================
+// 18. ตรวจจับการเปลี่ยนแรงค์และงานเร่ง
+// =====================================================
 
 function bindEvents() {
 
 
-    // เมื่อเปลี่ยนแรงค์ปัจจุบัน
+    // เปลี่ยนแรงค์ปัจจุบัน
 
     currentSelect.addEventListener(
 
@@ -1369,7 +1247,7 @@ function bindEvents() {
     );
 
 
-    // เมื่อเปลี่ยนแรงค์ที่ต้องการ
+    // เปลี่ยนแรงค์เป้าหมาย
 
     targetSelect.addEventListener(
 
@@ -1386,7 +1264,7 @@ function bindEvents() {
     );
 
 
-    // เมื่อเลือกหรือยกเลิกงานเร่ง
+    // เปิดหรือปิดงานเร่ง
 
     urgentService.addEventListener(
 
@@ -1399,31 +1277,23 @@ function bindEvents() {
 }
 
 
-// =========================================================
-// 17. เริ่มต้นระบบเว็บไซต์
-//
-// โหลดข้อมูลร้าน
-// โหลดรูปแรงค์ล่วงหน้า
-// สร้างตัวเลือกแรงค์
-// เปิดระบบคำนวณราคา
-// =========================================================
+// =====================================================
+// 19. เริ่มต้นระบบคำนวณราคา
+// =====================================================
 
 function initialize() {
 
 
-    // โหลดชื่อร้านและข้อความ
-
     loadShopSettings();
 
 
-    // โหลดรูปแรงค์ทั้งหมดล่วงหน้า
+    // โหลดรูป Iron เริ่มต้นเท่านั้น
 
     preloadRankImages();
 
 
-    // สร้างตัวเลือกแรงค์
-
     loadCurrentRanks();
+
 
     loadTargetRanks(settings.defaultTarget);
 
@@ -1433,36 +1303,29 @@ function initialize() {
     urgentService.checked = false;
 
 
-    // เปิดให้เลือกแรงค์ได้
-
     currentSelect.disabled = false;
 
     targetSelect.disabled = false;
 
 
-    // เปิดระบบตรวจจับเหตุการณ์
-
     bindEvents();
 
-
-    // คำนวณราคาเริ่มต้น
 
     calculatePrice();
 
 }
 
 
-// เริ่มทำงานเมื่อ HTML พร้อม
-
 initialize();
 
 
-// =========================================
-// WELCOME POPUP SYSTEM
-// แสดงครั้งเดียวต่อแท็บ
-// =========================================
+// =====================================================
+// 20. WELCOME POPUP SYSTEM
+// Mystic Entrance & Exit Animation
+// =====================================================
 
 (function () {
+
 
     const popup =
         document.getElementById("welcome-popup");
@@ -1479,18 +1342,25 @@ initialize();
     const urlInput =
         document.getElementById("welcome-url");
 
+
     const shopURL =
         "https://boostrankvlr.github.io/store";
 
 
-    // ป้องกันข้อผิดพลาดหาก HTML ยังไม่ครบ
+    // ป้องกันข้อผิดพลาดหาก HTML ไม่ครบ
 
     if (
+
         !popup ||
+
         !enterButton ||
+
         !copyButton ||
+
         !status ||
+
         !urlInput
+
     ) {
 
         return;
@@ -1498,52 +1368,48 @@ initialize();
     }
 
 
-    // ตรวจสอบว่าเคยแสดง Popup แล้วหรือยัง
+    // =========================================
+    // 21. ตรวจสอบสถานะ Popup
+    // แสดงครั้งเดียวต่อแท็บ
+    // =========================================
 
     let alreadySeen = false;
+
 
     try {
 
         alreadySeen =
+
             sessionStorage.getItem("welcomeSeen") === "true";
+
 
     } catch (error) {
 
-        // ยังสามารถเปิดเว็บไซต์ต่อได้
+        // ยังสามารถใช้งานเว็บไซต์ได้
 
     }
 
 
-    // เปิด Popup
-
-    if (!alreadySeen) {
-
-        try {
-
-            popup.showModal();
-
-        } catch (error) {
-
-            popup.setAttribute("open", "");
-
-            popup.classList.add("welcome-fallback");
-
-        }
-
-        document.body.classList.add("welcome-open");
-
-    }
-
-
-    // เมื่อเข้าสู่เว็บไซต์
+    // =========================================
+    // 22. บันทึกสถานะเมื่อปิด Popup
+    // =========================================
 
     function finishWelcome() {
 
+
         document.body.classList.remove("welcome-open");
+
 
         try {
 
-            sessionStorage.setItem("welcomeSeen", "true");
+            sessionStorage.setItem(
+
+                "welcomeSeen",
+
+                "true"
+
+            );
+
 
         } catch (error) {
 
@@ -1554,253 +1420,276 @@ initialize();
     }
 
 
-    // ปุ่มเข้าสู่หน้าคำนวณราคา
+    // =========================================
+    // 23. เอฟเฟกต์ตอนปิด Popup
+    // =========================================
 
-    enterButton.addEventListener("click", function () {
-
-// =========================================
-// เอฟเฟกต์ก่อนปิด Welcome Popup
-// =========================================
-
-function closeWelcomeAnimated() {
-
-    // ป้องกันการกดซ้ำระหว่างแสดงเอฟเฟกต์
-
-    if (popup.classList.contains("welcome-closing")) {
-
-        return;
-
-    }
+    function closeWelcomeAnimated() {
 
 
-    // ฟังก์ชันปิด Popup
-
-    function closePopup() {
-
-        if (typeof popup.close === "function") {
-
-            popup.close();
-
-        } else {
-
-            popup.removeAttribute("open");
-
-        }
-
-        popup.classList.remove("welcome-closing");
-
-        finishWelcome();
-
-    }
-
-
-    // หากผู้ใช้ตั้งค่าลดการเคลื่อนไหว
-
-    if (
-        window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches
-    ) {
-
-        closePopup();
-
-        return;
-
-    }
-
-
-    // เริ่มเอฟเฟกต์ปิด
-
-    popup.classList.add("welcome-closing");
-
-
-    let finished = false;
-
-
-    function finishAnimation(event) {
+        // ป้องกันการกดซ้ำ
 
         if (
-            event &&
-            (
-                event.target !== popup ||
-                event.animationName !== "mysticPopupExit"
-            )
+
+            !popup.hasAttribute("open") ||
+
+            popup.classList.contains("welcome-closing")
+
         ) {
 
             return;
 
         }
 
-        if (finished) return;
 
-        finished = true;
+        let finished = false;
 
-        popup.removeEventListener(
-            "animationend",
-            finishAnimation
-        );
-
-        closePopup();
-
-    }
+        let exitTimer;
 
 
-    // ปิด Popup หลังเอฟเฟกต์จบ
-
-    popup.addEventListener(
-        "animationend",
-        finishAnimation
-    );
+        function finishAnimation(event) {
 
 
-    // ระบบสำรองกรณีเบราว์เซอร์ไม่เล่นเอฟเฟกต์
+            // รอให้เอฟเฟกต์ปิด Popup จบจริง
 
-    setTimeout(function () {
+            if (
 
-        finishAnimation();
+                event &&
 
-    }, 550);
+                (
 
-}
+                    event.target !== popup ||
 
+                    event.animationName !== "mysticPopupExit"
 
-// ปุ่มเข้าสู่หน้าคำนวณราคา
+                )
 
-enterButton.addEventListener(
-    "click",
-    closeWelcomeAnimated
-);
+            ) {
 
+                return;
 
-// รองรับการกด Escape
-
-popup.addEventListener("cancel", function (event) {
-
-    event.preventDefault();
-
-    closeWelcomeAnimated();
-
-});
-
-        finishWelcome();
-
-    });
+            }
 
 
-    // รองรับการปิดด้วยปุ่ม Escape
-
-    popup.addEventListener("close", finishWelcome);
+            if (finished) return;
 
 
-    // ปุ่มคัดลอกลิงก์
+            finished = true;
 
-    copyButton.addEventListener("click", async function () {
 
-        try {
+            clearTimeout(exitTimer);
 
-            await navigator.clipboard.writeText(shopURL);
 
-            status.textContent =
-                "✓ คัดลอกลิงก์แล้ว นำไปเปิดใน Safari หรือ Chrome ได้เลย";
+            popup.removeEventListener(
 
-        } catch (error) {
+                "animationend",
 
-            urlInput.hidden = false;
+                finishAnimation
 
-            urlInput.focus();
+            );
 
-            urlInput.select();
 
-            status.textContent =
-                "กดค้างที่ลิงก์เพื่อคัดลอกด้วยตนเอง";
+            // ปิด Popup
+
+            if (typeof popup.close === "function") {
+
+                popup.close();
+
+            } else {
+
+                popup.removeAttribute("open");
+
+            }
+
+
+            popup.classList.remove("welcome-closing");
+
+
+            finishWelcome();
 
         }
 
-    });
 
-})();
+        // รองรับการตั้งค่าลดการเคลื่อนไหว
 
+        if (
 
-// =========================================
-// OPEN BROWSER SYSTEM
-// เปิดเว็บไซต์ผ่าน Google Chrome
-// =========================================
+            window.matchMedia &&
 
-(function () {
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches
 
-    const chromeButton =
-        document.getElementById("open-chrome");
+        ) {
 
-    if (!chromeButton) return;
+            finishAnimation();
 
+            return;
 
-    const shopURL =
-        "https://boostrankvlr.github.io/store/";
-
-    const userAgent = navigator.userAgent;
+        }
 
 
-    // ตรวจสอบ iPhone และ iPad
+        // เล่นแอนิเมชันปิด
 
-    const isiOS =
-        /iPhone|iPad|iPod/i.test(userAgent) ||
-        (
-            navigator.platform === "MacIntel" &&
-            navigator.maxTouchPoints > 1
+        popup.classList.add("welcome-closing");
+
+
+        popup.addEventListener(
+
+            "animationend",
+
+            finishAnimation
+
         );
 
 
-    // ตรวจสอบ Android
+        // ระบบสำรอง ป้องกัน Popup ค้าง
 
-    const isAndroid =
-        /Android/i.test(userAgent);
+        exitTimer = setTimeout(
 
+            finishAnimation,
 
-    // เปิด Chrome บน iPhone / iPad
+            550
 
-    if (isiOS) {
-
-        chromeButton.href =
-            "googlechromes://boostrankvlr.github.io/store/";
-
-        chromeButton.target = "_self";
+        );
 
     }
 
 
-    // เปิด Chrome บน Android
+    // =========================================
+    // 24. ปุ่มเข้าสู่หน้าคำนวณราคา
+    // =========================================
 
-    else if (isAndroid) {
+    enterButton.addEventListener(
 
-        chromeButton.href =
+        "click",
 
-            "intent://boostrankvlr.github.io/store/" +
+        closeWelcomeAnimated
 
-            "#Intent;" +
+    );
 
-            "scheme=https;" +
 
-            "package=com.android.chrome;" +
+    // รองรับการกด Escape
 
-            "S.browser_fallback_url=" +
+    popup.addEventListener(
 
-            encodeURIComponent(shopURL) +
+        "cancel",
 
-            ";end";
+        function (event) {
 
-        chromeButton.target = "_self";
+            event.preventDefault();
+
+            closeWelcomeAnimated();
+
+        }
+
+    );
+
+
+    popup.addEventListener(
+
+        "close",
+
+        finishWelcome
+
+    );
+
+
+    // =========================================
+    // 25. ปุ่มคัดลอกลิงก์เว็บไซต์
+    // ไม่เปิดแอปภายนอก
+    // =========================================
+
+    copyButton.addEventListener(
+
+        "click",
+
+        async function () {
+
+
+            try {
+
+
+                await navigator.clipboard.writeText(
+
+                    shopURL
+
+                );
+
+
+                status.textContent =
+
+                    "✓ คัดลอกลิงก์แล้ว นำไปเปิดใน Safari หรือ Chrome ได้เลย";
+
+
+            } catch (error) {
+
+
+                // กรณีคัดลอกอัตโนมัติไม่ได้
+
+                urlInput.hidden = false;
+
+
+                urlInput.focus();
+
+
+                urlInput.select();
+
+
+                status.textContent =
+
+                    "กดค้างที่ลิงก์เพื่อคัดลอกด้วยตนเอง";
+
+            }
+
+        }
+
+    );
+
+
+    // =========================================
+    // 26. เปิด Welcome Popup อัตโนมัติ
+    // =========================================
+
+    if (!alreadySeen) {
+
+
+        try {
+
+
+            popup.showModal();
+
+
+        } catch (error) {
+
+
+            // รองรับเบราว์เซอร์ที่ไม่มี showModal
+
+            popup.setAttribute(
+
+                "open",
+
+                ""
+
+            );
+
+
+            popup.classList.add(
+
+                "welcome-fallback"
+
+            );
+
+        }
+
+
+        document.body.classList.add(
+
+            "welcome-open"
+
+        );
 
     }
 
-
-    // คอมพิวเตอร์หรืออุปกรณ์อื่น
-
-    else {
-
-        chromeButton.href = shopURL;
-
-        chromeButton.target = "_blank";
-
-    }
 
 })();
