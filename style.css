@@ -1486,3 +1486,120 @@ footer {
 
 }
 
+
+
+/* จัดกล่องการันตี Radiant ไว้กึ่งกลาง */
+
+.radiant-guarantee {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    gap: 8px;
+    padding: 25px 15px;
+
+    border: 1px solid #e8cb85;
+    border-radius: 15px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #71532430,
+        #1c1027 60%,
+        #100914
+    );
+
+    box-shadow:
+        0 0 25px #ffe09b25,
+        inset 0 0 25px #c7982520;
+
+}
+
+
+/* รูปแรงค์ Radiant ขนาดใหญ่ */
+
+.radiant-badge {
+
+    display: block;
+
+    width: 110px;
+    height: 110px;
+
+    object-fit: contain;
+
+    margin: 0 auto 5px;
+
+    filter: drop-shadow(
+        0 0 22px #ffdf8f
+    );
+
+}
+
+
+/* ข้อความตรงกลาง */
+
+.guarantee-content {
+
+    width: 100%;
+    text-align: center;
+
+}
+
+.guarantee-title {
+
+    display: block;
+
+    font-size: 18px;
+
+    color: #fff1c7;
+
+    margin-bottom: 5px;
+
+}
+
+
+/* ตัวอักษร RADIANT */
+
+.radiant-title {
+
+    display: block;
+
+    font-size: 42px;
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    text-align: center;
+
+}
+
+
+/* รองรับมือถือ */
+
+@media (max-width: 600px) {
+
+    .radiant-guarantee {
+        padding: 20px 10px;
+        gap: 6px;
+    }
+
+    .radiant-badge {
+        width: 85px;
+        height: 85px;
+    }
+
+    .guarantee-title {
+        font-size: 15px;
+    }
+
+    .radiant-title {
+        font-size: 30px;
+        letter-spacing: 3px;
+    }
+
+}
+
+
