@@ -548,7 +548,7 @@ function calculatePrice() {
         const price =
             toRank === "Radiant"
             ? null
-            : prices[fromRank] ?? null;
+            : prices[toRank] ?? null;
 
 
         // แสดงรายละเอียดราคาแต่ละขั้น
