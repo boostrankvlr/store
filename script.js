@@ -798,3 +798,182 @@ urgentService.addEventListener(
     "change",
     calculatePrice
 );
+
+
+
+// =======================================
+// เอฟเฟกต์พลังงานตอนเลือกแรงค์ปลายทาง
+// =======================================
+
+function playRankEffect() {
+
+    // รองรับผู้ใช้ที่ปิดภาพเคลื่อนไหว
+
+    if (
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
+        return;
+    }
+
+
+    const card =
+        document.getElementById("target-card");
+
+
+    // ลบเอฟเฟกต์เก่าเมื่อกดเปลี่ยนแรงค์เร็ว ๆ
+
+    card.querySelectorAll(".rank-burst")
+        .forEach(effect => effect.remove());
+
+
+    // เล่นแอนิเมชันกรอบใหม่
+
+    card.classList.remove("power-up");
+
+    void card.offsetWidth;
+
+    card.classList.add("power-up");
+
+
+    // สร้างชั้นเอฟเฟกต์
+
+    const effect =
+        document.createElement("div");
+
+    effect.className = "rank-burst";
+
+    effect.setAttribute("aria-hidden", "true");
+
+
+    // แสงระเบิด
+
+    const flash =
+        document.createElement("div");
+
+    flash.className = "rank-flash";
+
+    effect.appendChild(flash);
+
+
+    // สร้างวงแหวนพลังงาน 2 ชั้น
+
+    for (let i = 0; i < 2; i++) {
+
+        const ring =
+            document.createElement("div");
+
+        ring.className = "magic-ring";
+
+        ring.style.animationDelay =
+            (i * 0.12) + "s";
+
+        effect.appendChild(ring);
+
+    }
+
+
+    // จำนวนประกายดาว
+    // เพิ่มหรือลดได้ตามความต้องการ
+
+    const particleCount =
+        window.innerWidth < 600 ? 14 : 26;
+
+
+    // สร้างประกายดาวและผีเสื้อ
+
+    for (let i = 0; i < particleCount; i++) {
+
+        const particle =
+            document.createElement("span");
+
+        particle.className = "magic-particle";
+
+
+        // สลับรูปแบบประกาย
+
+        const symbols = ["✦", "✧", "⋆", "✶", "🦋"];
+
+        particle.textContent =
+            symbols[i % symbols.length];
+
+
+        // กำหนดทิศทางการกระจายของพลังงาน
+
+        const angle =
+            (Math.PI * 2 / particleCount) * i;
+
+        const distance =
+            50 + Math.random() * 100;
+
+        const x =
+            Math.cos(angle) * distance;
+
+        const y =
+            Math.sin(angle) * distance;
+
+
+        particle.style.setProperty(
+            "--x", x + "px"
+        );
+
+        particle.style.setProperty(
+            "--y", y + "px"
+        );
+
+        particle.style.setProperty(
+            "--rotation",
+            (Math.random() * 240 - 120) + "deg"
+        );
+
+        particle.style.setProperty(
+            "--particle-size",
+            (10 + Math.random() * 17) + "px"
+        );
+
+        particle.style.setProperty(
+            "--particle-duration",
+            (0.7 + Math.random() * 0.4) + "s"
+        );
+
+        particle.style.setProperty(
+            "--particle-delay",
+            (Math.random() * 0.15) + "s"
+        );
+
+        effect.appendChild(particle);
+
+    }
+
+
+    card.appendChild(effect);
+
+
+    // ลบเอฟเฟกต์เมื่อเล่นจบ
+    // เพื่อไม่ให้สะสมจนเว็บไซต์หน่วง
+
+    setTimeout(() => {
+
+        effect.remove();
+
+        if (!card.querySelector(".rank-burst")) {
+
+            card.classList.remove("power-up");
+
+        }
+
+    }, 1400);
+
+}
+
+
+// เล่นเอฟเฟกต์เฉพาะเมื่อเลือกแรงค์ปลายทาง
+
+document.getElementById("target-rank")
+    .addEventListener("change", playRankEffect);
+
+
+
+
+
