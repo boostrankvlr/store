@@ -1,0 +1,858 @@
+
+/* ===================================
+   BOOST RANK VALORANT BY PHATCHUU
+   PURPLE GOTHIC METAL THEME
+=================================== */
+
+
+/* ===================================
+   01. สีหลักของเว็บไซต์
+   สามารถแก้สีทั้งหมดได้จากตรงนี้
+=================================== */
+
+:root {
+    --bg: #08050c;
+    --card: #160c21;
+    --purple: #a52bf3;
+    --pink: #ed53ff;
+    --silver: #e6e1ef;
+    --light-purple: #ddb1ff;
+    --text: #ffffff;
+    --muted: #b8a5c8;
+    --border: #67348d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Kanit', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #2c0c43 0%,
+            #13091e 35%,
+            #08050c 75%
+        );
+
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--purple);
+    color: white;
+}
+
+
+/* ===================================
+   02. แสงเรืองและประกายพื้นหลัง
+=================================== */
+
+.ambient-light {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 10% 30%,
+            #a62aff20,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 60%,
+            #ed53ff18,
+            transparent 35%
+        );
+
+    animation: ambientGlow 5s infinite alternate;
+}
+
+/* ประกายแสงสีม่วง */
+
+.ambient-light::before,
+.ambient-light::after {
+    content: "✧";
+    position: absolute;
+    color: #dfa5ff;
+    font-size: 42px;
+    text-shadow:
+        0 0 12px #da58ff,
+        0 0 30px #942aff;
+
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+.ambient-light::before {
+    top: 18%;
+    left: 8%;
+}
+
+.ambient-light::after {
+    top: 55%;
+    right: 8%;
+    animation-delay: 1.5s;
+}
+
+@keyframes ambientGlow {
+    from {
+        opacity: 0.45;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.7) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(15deg);
+    }
+}
+
+
+/* ===================================
+   03. ขนาดหน้าเว็บไซต์
+=================================== */
+
+.container {
+    position: relative;
+    width: 92%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 0 45px;
+}
+
+
+/* ===================================
+   04. โลโก้ร้าน
+   ปรับขนาดได้ตรง width
+=================================== */
+
+.header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.shop-logo {
+    display: block;
+    width: 700px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+
+    filter: drop-shadow(
+        0 0 22px #b52cff55
+    );
+
+    animation: logoGlow 4s ease-in-out infinite;
+}
+
+.shop-name {
+    font-family: 'Metal Mania', cursive;
+    font-size: 42px;
+    color: var(--light-purple);
+    text-shadow: 0 0 20px var(--purple);
+}
+
+@keyframes logoGlow {
+    0%, 100% {
+        filter: drop-shadow(
+            0 0 12px #ad2cff40
+        );
+    }
+
+    50% {
+        filter: drop-shadow(
+            0 0 25px #d43dff80
+        );
+    }
+}
+
+
+/* ===================================
+   05. กล่องคำนวณราคาหลัก
+=================================== */
+
+.calculator {
+    position: relative;
+    padding: 35px;
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #20102ff5,
+            #100817f5 55%,
+            #0c0811
+        );
+
+    border: 1px solid #8243ac;
+
+    box-shadow:
+        0 0 45px #a526ff24,
+        inset 0 0 35px #a52bf30a;
+}
+
+/* เส้นแสงด้านบนกล่อง */
+
+.calculator::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #b34fff,
+        #f4b4ff,
+        #b34fff,
+        transparent
+    );
+
+    box-shadow: 0 0 12px #c94bff;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Metal Mania', cursive;
+    font-size: 38px;
+    letter-spacing: 3px;
+    margin: 0 0 10px;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #eba9ff,
+        #a63aed
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(
+        0 0 10px #ab36ff50
+    );
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 32px;
+}
+
+
+/* ===================================
+   06. การจัดวางแรงค์ทั้งสองฝั่ง
+=================================== */
+
+.rank-selection {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) auto minmax(0, 1fr);
+
+    gap: 20px;
+    align-items: center;
+}
+
+
+/* ===================================
+   07. การ์ดแสดงแรงค์
+   สีจะเปลี่ยนตามแรงค์จาก script.js
+=================================== */
+
+.rank-card {
+    --rank-color: #c58bff;
+
+    position: relative;
+    min-width: 0;
+    text-align: center;
+    padding: 24px 18px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            color-mix(
+                in srgb,
+                var(--rank-color) 15%,
+                transparent
+            ),
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #21132e,
+            #0d0915
+        );
+
+    border: 1px solid var(--rank-color);
+    border-radius: 18px;
+
+    box-shadow: 0 0 22px
+        color-mix(
+            in srgb,
+            var(--rank-color) 18%,
+            transparent
+        );
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+}
+
+.rank-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 0 30px
+        color-mix(
+            in srgb,
+            var(--rank-color) 35%,
+            transparent
+        );
+}
+
+.rank-card label {
+    color: #ddc9ea;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+
+/* ===================================
+   08. รูปแรงค์ขนาดใหญ่และแสงเรือง
+   ปรับขนาดรูปได้ที่ width และ height
+=================================== */
+
+.rank-visual {
+    min-height: 185px;
+    display: grid;
+    place-items: center;
+}
+
+.rank-icon {
+    width: 170px;
+    height: 170px;
+    max-width: 100%;
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 0 16px var(--rank-color)
+    );
+
+    animation: rankFloat 3s ease-in-out infinite;
+}
+
+/* กรณีรูปแรงค์ไม่สามารถแสดงได้ */
+
+.rank-fallback {
+    color: var(--rank-color);
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(15px, 3vw, 32px);
+    font-weight: 900;
+
+    text-shadow:
+        0 0 12px var(--rank-color);
+}
+
+@keyframes rankFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* ===================================
+   09. ชื่อแรงค์
+=================================== */
+
+.rank-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(13px, 2.5vw, 21px);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--rank-color);
+
+    min-height: 30px;
+    margin: 8px 0 16px;
+
+    text-shadow: 0 0 8px
+        color-mix(
+            in srgb,
+            var(--rank-color) 55%,
+            transparent
+        );
+}
+
+
+/* ===================================
+   10. ลูกศรระหว่างแรงค์
+=================================== */
+
+.arrow {
+    color: #dba5ff;
+    font-size: 30px;
+
+    text-shadow:
+        0 0 10px #b34dff,
+        0 0 20px #b34dff;
+
+    animation: arrowMove 2s ease-in-out infinite;
+}
+
+@keyframes arrowMove {
+    0%, 100% {
+        transform: translateX(-2px);
+    }
+
+    50% {
+        transform: translateX(3px);
+    }
+}
+
+
+/* ===================================
+   11. ช่องเลือกแรงค์
+=================================== */
+
+select {
+    width: 100%;
+    padding: 12px 8px;
+
+    font-family: 'Kanit', sans-serif;
+    font-size: 16px;
+
+    background: #0e0817;
+    color: #ffffff;
+
+    border: 1px solid #75449b;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+select:hover {
+    border-color: #dd82ff;
+}
+
+select:focus {
+    outline: 2px solid #d67aff;
+    outline-offset: 2px;
+}
+
+select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+select option {
+    background: #1c1029;
+    color: #ffffff;
+}
+
+
+/* ===================================
+   12. กล่องรายละเอียดราคา
+=================================== */
+
+.price-details {
+    margin-top: 28px;
+    padding: 24px;
+    border: 1px solid #593176;
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #170d22,
+            #09070f
+        );
+}
+
+.details-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #593176;
+}
+
+.details-heading h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+#step-count {
+    font-size: 13px;
+    color: #e7bfff;
+
+    padding: 5px 15px;
+    border-radius: 20px;
+
+    background: #392047;
+    border: 1px solid #744795;
+
+    white-space: nowrap;
+}
+
+
+/* ===================================
+   13. รายการราคาแต่ละขั้น
+=================================== */
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 0;
+    border-bottom: 1px solid #c98fff15;
+
+    font-size: 15px;
+}
+
+.step-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.step-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.step-price {
+    color: var(--light-purple);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+
+/* ===================================
+   14. ราคารวมสีเงินไล่ม่วง
+=================================== */
+
+.total-section {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.total-section p {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+#total-price {
+    font-family: 'Orbitron', 'Kanit', sans-serif;
+    font-size: clamp(26px, 7vw, 50px);
+    font-weight: 900;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f3e0ff 35%,
+        #d18bff 65%,
+        #8735ca 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(
+        0 0 12px #b13bff55
+    );
+}
+
+.price-caption {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ===================================
+   15. ข้อความส่วนลด
+=================================== */
+
+.discount-message {
+    margin-top: 20px;
+    text-align: center;
+    padding: 13px;
+
+    background: linear-gradient(
+        90deg,
+        #261337,
+        #3c1a51,
+        #261337
+    );
+
+    border: 1px solid #9950c7;
+    border-radius: 10px;
+
+    color: #efc6ff;
+    font-size: 14px;
+}
+
+
+/* ===================================
+   16. ปุ่มติดต่อ Discord
+=================================== */
+
+.contact-button {
+    position: relative;
+    display: block;
+    overflow: hidden;
+
+    margin-top: 24px;
+    padding: 17px;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        110deg,
+        #6518a8,
+        #a42deb,
+        #df43db
+    );
+
+    border: 1px solid #eeb0ff;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 22px #b737ff44,
+        inset 0 1px 1px #ffffff55;
+
+    transition: 0.3s;
+}
+
+/* แสงวิ่งผ่านปุ่ม */
+
+.contact-button::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff55,
+        transparent
+    );
+
+    transform: skewX(-25deg);
+    animation: buttonShine 4s infinite;
+}
+
+@keyframes buttonShine {
+    0% {
+        left: -100%;
+    }
+
+    45%, 100% {
+        left: 150%;
+    }
+}
+
+.contact-button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 35px #c63cff70;
+}
+
+.contact-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+
+/* ===================================
+   17. ข้อความเงื่อนไขและส่วนท้าย
+=================================== */
+
+.notice {
+    margin: 20px 5px 0;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 12px;
+    color: #91819f;
+}
+
+
+/* ===================================
+   18. รองรับมือถือ
+=================================== */
+
+@media screen and (max-width: 600px) {
+
+    .container {
+        width: 94%;
+        padding: 15px 0 25px;
+    }
+
+    .shop-logo {
+        width: 100%;
+    }
+
+    .calculator {
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    .section-title {
+        font-size: 27px;
+        letter-spacing: 1px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+
+    .rank-selection {
+        gap: 8px;
+    }
+
+    .rank-card {
+        padding: 15px 8px;
+        border-radius: 14px;
+    }
+
+    .rank-card label {
+        font-size: 12px;
+    }
+
+    .rank-visual {
+        min-height: 110px;
+    }
+
+    .rank-icon {
+        width: 105px;
+        height: 105px;
+    }
+
+    .rank-card h3 {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .arrow {
+        font-size: 18px;
+    }
+
+    select {
+        font-size: 13px;
+        padding: 10px 5px;
+    }
+
+    .price-details {
+        padding: 14px;
+        margin-top: 22px;
+    }
+
+    .details-heading h3 {
+        font-size: 17px;
+    }
+
+    .price-row {
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .step-name {
+        gap: 5px;
+    }
+
+    .step-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .contact-button {
+        font-size: 17px;
+    }
+
+    .notice {
+        font-size: 12px;
+    }
+
+    .ambient-light::before,
+    .ambient-light::after {
+        font-size: 25px;
+    }
+
+}
+
+
+/* ===================================
+   19. ลดเอฟเฟกต์สำหรับผู้ใช้
+   ที่ตั้งค่าลดภาพเคลื่อนไหว
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
