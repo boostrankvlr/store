@@ -139,7 +139,7 @@
 
 
     <!-- =========================================
-         09. เชื่อมไฟล์ตกแต่งเว็บไซต์
+         09. เชื่อมไฟล์ CSS
     ========================================== -->
 
     <link rel="stylesheet"
@@ -147,18 +147,16 @@
 
 
     <!-- =========================================
-         10. เชื่อมระบบ JavaScript
+         10. เชื่อมไฟล์ JavaScript
     ========================================== -->
 
-    <script src="./script.js?v=5"
+    <script src="./script.js?v=8"
             defer></script>
 
 
     <!-- =========================================
          11. CSS เพิ่มเติม
-
-         รองรับรูปภาพและมือถือ
-         รวม CSS โลโก้ Safari และ Chrome
+         รองรับมือถือและโลโก้เบราว์เซอร์
     ========================================== -->
 
     <style>
@@ -212,12 +210,74 @@
 
 
         /* =====================================
-           โลโก้ Safari และ Chrome
+           ข้อความแนะนำเบราว์เซอร์
         ====================================== */
 
-        .browser-logo {
+        .browser-recommendation {
+
+            margin: 12px 0 18px;
+
+            font-size: 16px;
+
+            line-height: 1.9;
+
+            color: #ead4fa;
+
+        }
+
+
+        .browser-highlight {
 
             display: block;
+
+            font-size: 22px;
+
+            font-weight: 600;
+
+            color: #efd0ff;
+
+            text-shadow: 0 0 12px #b936ff70;
+
+        }
+
+
+        /* =====================================
+           โลโก้เบราว์เซอร์แบบรูปประกอบ
+
+           ไม่สามารถกดเปิดลิงก์ได้
+        ====================================== */
+
+        .browser-display {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 30px;
+
+            margin: 16px 0 22px;
+
+        }
+
+
+        .browser-display-item {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 8px;
+
+            cursor: default;
+
+        }
+
+
+        .browser-display-logo {
 
             width: 56px;
 
@@ -225,68 +285,36 @@
 
             object-fit: contain;
 
-            margin: 0 auto 8px;
+        }
 
-            transition: transform 0.25s ease;
+
+        .browser-display-item strong {
+
+            font-family: 'Orbitron', sans-serif;
+
+            color: #e9ceff;
+
+            font-size: 12px;
+
+            letter-spacing: 1px;
 
         }
 
 
-        /* แสงสีฟ้ารอบโลโก้ Safari */
-
-        .safari-logo {
+        .safari-display {
 
             filter: drop-shadow(
-                0 0 10px #55c8ff70
+                0 0 10px #55c8ff60
             );
 
         }
 
 
-        /* แสงรอบโลโก้ Chrome */
-
-        .chrome-logo {
+        .chrome-display {
 
             filter: drop-shadow(
-                0 0 10px #ffffff40
+                0 0 10px #ffffff30
             );
-
-        }
-
-
-        /* เอฟเฟกต์เมื่อเอาเมาส์ชี้ */
-
-        .browser-item:hover .browser-logo {
-
-            transform: translateY(-4px) scale(1.08);
-
-        }
-
-
-        /* ตกแต่งกรอบเบราว์เซอร์ */
-
-        .browser-item {
-
-            background: linear-gradient(
-                145deg,
-                #2c143e,
-                #140c20
-            );
-
-            border: 1px solid #a46bd560;
-
-            transition:
-                border-color 0.25s,
-                box-shadow 0.25s;
-
-        }
-
-
-        .browser-item:hover {
-
-            border-color: #dfa5ff;
-
-            box-shadow: 0 0 20px #ba55ff35;
 
         }
 
@@ -323,31 +351,25 @@
             }
 
 
-            .browser-logo {
+            .browser-recommendation {
+
+                font-size: 14px;
+
+            }
+
+
+            .browser-highlight {
+
+                font-size: 19px;
+
+            }
+
+
+            .browser-display-logo {
 
                 width: 48px;
 
                 height: 48px;
-
-            }
-
-        }
-
-
-        /* ลดการเคลื่อนไหวตามการตั้งค่าผู้ใช้ */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .browser-logo {
-
-                transition: none;
-
-            }
-
-
-            .browser-item:hover .browser-logo {
-
-                transform: none;
 
             }
 
@@ -364,7 +386,7 @@
     <!-- =========================================
          12. WELCOME POPUP
 
-         แสดงก่อนเข้าสู่หน้าคำนวณราคา
+         แสดงคำแนะนำก่อนเข้าสู่หน้าคำนวณราคา
     ========================================== -->
 
     <dialog
@@ -374,7 +396,7 @@
     >
 
 
-        <!-- ลูก Smoke ภายใน Popup -->
+        <!-- Smoke ภายใน Popup -->
 
         <div
             class="mystic-smoke smoke-popup"
@@ -382,7 +404,7 @@
         ></div>
 
 
-        <!-- ประกายตกแต่งด้านบน -->
+        <!-- ประกายตกแต่ง -->
 
         <div
             class="welcome-decoration"
@@ -419,93 +441,92 @@
         </h2>
 
 
-        <!-- ข้อความแจ้งเตือนลูกค้า -->
+        <!-- =====================================
+             13. ข้อความแนะนำเบราว์เซอร์
+        ====================================== -->
 
-        <p class="welcome-description">
+        <p class="browser-recommendation">
 
-            หากเปิดเว็บไซต์ผ่าน Discord, Instagram
-            หรือ Facebook
+            แนะนำให้เปิดลิงก์ผ่าน
 
-            <br>
+            <strong class="browser-highlight">
 
-            แนะนำให้เปิดผ่านเบราว์เซอร์หลัก
-            เพื่อการโหลดรูปแรงค์และเอฟเฟกต์
-            ที่ลื่นไหลยิ่งขึ้น
+                Safari หรือ Chrome
+
+            </strong>
+
+            เพื่อประสบการณ์การใช้งานที่ดีที่สุด
 
         </p>
 
 
-      <!-- =====================================
-     ปุ่มเปิดเว็บไซต์ผ่านเบราว์เซอร์
-====================================== -->
+        <!-- =====================================
+             14. โลโก้เบราว์เซอร์
 
-<div class="browser-items">
+             เป็นรูปประกอบเท่านั้น
+             ไม่ใช่ลิงก์หรือปุ่มกด
+        ====================================== -->
 
-    <!-- ปุ่ม Safari -->
-
-    <a
-        id="open-safari"
-        class="browser-item browser-link"
-        href="https://boostrankvlr.github.io/store/"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-
-        <img
-            src="./Safari.png"
-            class="browser-logo safari-logo"
-            alt="Safari"
-            width="56"
-            height="56"
-        >
-
-        <strong>SAFARI</strong>
-
-        <small>iPhone / iPad</small>
-
-        <span class="browser-open-text">
-
-            เปิดเว็บไซต์ ↗
-
-        </span>
-
-    </a>
+        <div class="browser-display">
 
 
-    <!-- ปุ่ม Google Chrome -->
+            <!-- Safari -->
 
-    <a
-        id="open-chrome"
-        class="browser-item browser-link"
-        href="https://boostrankvlr.github.io/store/"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
+            <div class="browser-display-item">
 
-        <img
-            src="./Chrome.png"
-            class="browser-logo chrome-logo"
-            alt="Google Chrome"
-            width="56"
-            height="56"
-        >
 
-        <strong>CHROME</strong>
+                <img
+                    src="./Safari.png"
+                    class="browser-display-logo safari-display"
+                    alt="Safari"
+                    width="56"
+                    height="56"
+                    decoding="async"
+                    onerror="this.hidden=true"
+                >
 
-        <small>มือถือ / PC</small>
 
-        <span class="browser-open-text">
+                <strong>
 
-            เปิดเว็บไซต์ ↗
+                    SAFARI
 
-        </span>
+                </strong>
 
-    </a>
 
-</div>
+            </div>
+
+
+            <!-- Google Chrome -->
+
+            <div class="browser-display-item">
+
+
+                <img
+                    src="./Chrome.png"
+                    class="browser-display-logo chrome-display"
+                    alt="Google Chrome"
+                    width="56"
+                    height="56"
+                    decoding="async"
+                    onerror="this.hidden=true"
+                >
+
+
+                <strong>
+
+                    CHROME
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
 
         <!-- =====================================
-             14. ปุ่มคัดลอกลิงก์
+             15. ปุ่มคัดลอกลิงก์เว็บไซต์
         ====================================== -->
 
         <button
@@ -519,7 +540,7 @@
         </button>
 
 
-        <!-- แสดงสถานะการคัดลอก -->
+        <!-- สถานะการคัดลอก -->
 
         <p
             id="welcome-status"
@@ -542,7 +563,7 @@
 
 
         <!-- =====================================
-             15. ปุ่มเข้าสู่หน้าคำนวณราคา
+             16. ปุ่มเข้าสู่หน้าคำนวณราคา
         ====================================== -->
 
         <button
@@ -574,9 +595,9 @@
 
 
     <!-- =========================================
-         16. เอฟเฟกต์พื้นหลังเว็บไซต์
+         17. เอฟเฟกต์พื้นหลัง
 
-         ลูก Smoke ลอยซ้ายและขวา
+         Smoke ลอยด้านซ้ายและขวา
     ========================================== -->
 
     <div
@@ -585,12 +606,8 @@
     >
 
 
-        <!-- Smoke ด้านซ้าย -->
-
         <div class="mystic-smoke smoke-left"></div>
 
-
-        <!-- Smoke ด้านขวา -->
 
         <div class="mystic-smoke smoke-right"></div>
 
@@ -599,14 +616,14 @@
 
 
     <!-- =========================================
-         17. โครงสร้างเว็บไซต์หลัก
+         18. โครงสร้างเว็บไซต์หลัก
     ========================================== -->
 
     <main class="container">
 
 
         <!-- =====================================
-             18. โลโก้ร้าน
+             19. โลโก้ร้าน
         ====================================== -->
 
         <header class="header">
@@ -640,7 +657,7 @@
 
 
         <!-- =====================================
-             19. ระบบคำนวณราคาบูสแรงค์
+             20. ระบบคำนวณราคาบูสแรงค์
         ====================================== -->
 
         <section
@@ -670,7 +687,7 @@
 
 
                 <!-- =============================
-                     20. แรงค์ปัจจุบัน
+                     21. แรงค์ปัจจุบัน
                 ============================== -->
 
                 <div
@@ -700,8 +717,6 @@
                             decoding="async"
                         >
 
-
-                        <!-- ข้อความสำรองเมื่อรูปโหลดไม่ได้ -->
 
                         <span
                             id="current-fallback"
@@ -741,7 +756,7 @@
                 </div>
 
 
-                <!-- ลูกศรแสดงทิศทางการบูส -->
+                <!-- ลูกศร -->
 
                 <div
                     class="arrow"
@@ -754,7 +769,7 @@
 
 
                 <!-- =============================
-                     21. แรงค์ที่ต้องการ
+                     22. แรงค์ที่ต้องการ
                 ============================== -->
 
                 <div
@@ -784,8 +799,6 @@
                             decoding="async"
                         >
 
-
-                        <!-- ข้อความสำรองเมื่อรูปโหลดไม่ได้ -->
 
                         <span
                             id="target-fallback"
@@ -829,7 +842,7 @@
 
 
             <!-- =================================
-                 22. รายละเอียดราคาบูสแต่ละขั้น
+                 23. รายละเอียดราคาต่อขั้น
             ================================== -->
 
             <section
@@ -858,13 +871,11 @@
                 </div>
 
 
-                <!-- สร้างราคาอัตโนมัติจาก JavaScript -->
-
                 <div id="price-list"></div>
 
 
                 <!-- =============================
-                     23. บริการงานเร่ง +20%
+                     24. งานเร่ง +20%
                 ============================== -->
 
                 <label
@@ -902,7 +913,7 @@
                 </label>
 
 
-                <!-- แสดงค่าบริการงานเร่ง -->
+                <!-- ค่าบริการงานเร่ง -->
 
                 <div
                     id="urgent-fee-row"
@@ -929,7 +940,7 @@
 
 
                 <!-- =============================
-                     24. ราคารวมทั้งหมด
+                     25. ราคารวมทั้งหมด
                 ============================== -->
 
                 <div class="total-section">
@@ -957,7 +968,7 @@
 
 
                 <!-- =============================
-                     25. โปรโมชั่น Gothic Crystal
+                     26. โปรโมชั่น Gothic Crystal
                 ============================== -->
 
                 <div class="promotion-banner">
@@ -1023,7 +1034,7 @@
 
 
                 <!-- =============================
-                     26. การันตีทีมงาน Radiant
+                     27. การันตีทีมงาน Radiant
                 ============================== -->
 
                 <div class="radiant-guarantee">
@@ -1068,7 +1079,7 @@
 
 
             <!-- =================================
-                 27. ติดต่อร้านผ่าน Discord
+                 28. ติดต่อผ่าน Discord
             ================================== -->
 
             <a
@@ -1116,7 +1127,7 @@
 
 
             <!-- =================================
-                 28. เงื่อนไขการให้บริการ
+                 29. เงื่อนไขการให้บริการ
             ================================== -->
 
             <p
@@ -1136,7 +1147,7 @@
 
 
         <!-- =====================================
-             29. ส่วนท้ายเว็บไซต์
+             30. ส่วนท้ายเว็บไซต์
         ====================================== -->
 
         <footer>
@@ -1149,9 +1160,7 @@
     </main>
 
 
-    <!-- =========================================
-         30. แจ้งเตือนกรณีปิด JavaScript
-    ========================================== -->
+    <!-- แจ้งเตือนกรณีปิด JavaScript -->
 
     <noscript>
 
