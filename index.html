@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <!-- 01. ตั้งค่าพื้นฐานเว็บไซต์ -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="color-scheme" content="dark">
+
+    <meta name="theme-color" content="#A52BF3">
+
+
+    <!-- 02. ชื่อและรายละเอียดเว็บไซต์ -->
+
+    <title>Boost Rank Valorant by Phatchuu</title>
+
+    <meta name="description"
+          content="รับบูสแรงค์ Valorant โดยทีมงาน Radiant เช็กราคาออนไลน์ บูสหลายขั้นมีส่วนลด พร้อมบริการงานเร่ง">
+
+    <link rel="canonical"
+          href="https://boostrankvlr.github.io/store/">
+
+
+    <!-- =========================================
+         03. ตั้งค่าพรีวิว Facebook / IG / Discord
+    ========================================== -->
+
+    <meta property="og:type"
+          content="website">
+
+    <meta property="og:locale"
+          content="th_TH">
+
+    <meta property="og:site_name"
+          content="Boost Rank Valorant by Phatchuu">
+
+    <meta property="og:url"
+          content="https://boostrankvlr.github.io/store/">
+
+    <meta property="og:title"
+          content="✦ BOOST RANK VALORANT — By Phatchuu 🦋">
+
+    <meta property="og:description"
+          content="🦋 ยิ่งบูสเยอะ ยิ่งคุ้ม | การันตีทีมงาน Radiant | บูสหลายขั้นมีส่วนลด | รองรับงานเร่งและ Live Stream | เช็กราคาบูสแรงค์ได้ทันที">
+
+
+    <!-- =========================================
+         04. รูปพรีวิวใหม่ PNG ขนาด 1200 x 630
+    ========================================== -->
+
+    <meta property="og:image"
+          content="https://boostrankvlr.github.io/store/preview-social.png">
+
+    <meta property="og:image:url"
+          content="https://boostrankvlr.github.io/store/preview-social.png">
+
+    <meta property="og:image:secure_url"
+          content="https://boostrankvlr.github.io/store/preview-social.png">
+
+    <meta property="og:image:type"
+          content="image/png">
+
+    <meta property="og:image:width"
+          content="1200">
+
+    <meta property="og:image:height"
+          content="630">
+
+    <meta property="og:image:alt"
+          content="Boost Rank Valorant by Phatchuu ตารางราคาบูสแรงค์">
+
+
+    <!-- 05. พรีวิวสำหรับ X -->
+
+    <meta name="twitter:card"
+          content="summary_large_image">
+
+    <meta name="twitter:title"
+          content="✦ BOOST RANK VALORANT — By Phatchuu">
+
+    <meta name="twitter:description"
+          content="ยิ่งบูสเยอะ ยิ่งคุ้ม การันตีทีมงาน Radiant เช็กราคาออนไลน์ได้ทันที">
+
+    <meta name="twitter:image"
+          content="https://boostrankvlr.github.io/store/preview-social.png">
+
+    <meta name="twitter:image:alt"
+          content="Boost Rank Valorant by Phatchuu">
+
+
+    <!-- 06. ไอคอนเว็บไซต์ -->
+
+    <link rel="icon"
+          type="image/png"
+          href="./logo.png">
+
+
+    <!-- 07. ฟอนต์ Gothic และ Gaming -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Orbitron:wght@400;600;700;900&family=Kanit:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- 08. โหลดโลโก้ร้านล่วงหน้า -->
+
+    <link
+        rel="preload"
+        as="image"
+        href="./logo.png"
+        fetchpriority="high"
+    >
+
+
+    <!-- 09. เชื่อมไฟล์ CSS -->
+
+    <link rel="stylesheet"
+          href="./style.css?v=11">
+
+
+    <!-- 10. เชื่อมไฟล์ JavaScript -->
+
+    <script src="./script.js?v=11"
+            defer></script>
+
+
+    <!-- 11. CSS เพิ่มเติมสำหรับมือถือ -->
+
+    <style>
+
+        img {
+            max-width: 100%;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+
+        /* โลโก้ร้าน */
+
+        .shop-logo {
+            height: auto;
+            aspect-ratio: 1774 / 887;
+            object-fit: contain;
+        }
+
+
+        /* ป้องกันรูปแรงค์ผิดสัดส่วน */
+
+        .rank-icon,
+        .radiant-badge,
+        .discord-icon,
+        .step-icon {
+            object-fit: contain;
+        }
+
+
+        /* ซ่อน Popup จนกว่า JavaScript จะเปิด */
+
+        .welcome-popup:not([open]) {
+            display: none;
+        }
+
+
+        /* ข้อความแนะนำเบราว์เซอร์ */
+
+        .browser-recommendation {
+            margin: 12px 0 18px;
+            font-size: 16px;
+            line-height: 1.9;
+            color: #ead4fa;
+        }
+
+        .browser-highlight {
+            display: block;
+            font-size: 22px;
+            font-weight: 600;
+            color: #efd0ff;
+            text-shadow: 0 0 12px #b936ff70;
+        }
+
+
+        /* โลโก้ Safari และ Chrome */
+
+        .browser-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 16px 0 22px;
+        }
+
+        .browser-display-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: default;
+        }
+
+        .browser-display-logo {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+        }
+
+        .browser-display-item strong {
+            font-family: 'Orbitron', sans-serif;
+            color: #e9ceff;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .safari-display {
+            filter: drop-shadow(0 0 10px #55c8ff60);
+        }
+
+        .chrome-display {
+            filter: drop-shadow(0 0 10px #ffffff30);
+        }
+
+
+        /* รองรับหน้าจอมือถือ */
+
+        @media (max-width: 600px) {
+
+            .rank-card,
+            .rank-visual,
+            .contact-text,
+            .promotion-content {
+                min-width: 0;
+            }
+
+            .rank-icon {
+                max-width: 100%;
+            }
+
+            select {
+                max-width: 100%;
+                font-size: 16px;
+            }
+
+            .browser-recommendation {
+                font-size: 14px;
+            }
+
+            .browser-highlight {
+                font-size: 19px;
+            }
+
+            .browser-display-logo {
+                width: 48px;
+                height: 48px;
+            }
+
+        }
+
+    </style>
+
+<!-- 31. PHATCHUU PERFORMANCE EDITION — เพิ่มเฉพาะหน้าตา ไม่แก้สูตรราคา -->
+<style>
+    /* ชั้นเอฟเฟกต์ไม่รับการคลิก และอยู่ใต้ Welcome Popup */
+    #phatchuu-fx {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 9000;
+        contain: layout paint;
+    }
+    #phatchuu-fx * { pointer-events: none; }
+    .ph-butterfly, .ph-sparkle, .ph-energy {
+        position: absolute;
+        left: 0;
+        top: 0;
+        will-change: transform, opacity;
+    }
+
+    /* ผีเสื้อกระพือปีก ลอยขึ้นพร้อมประกาย */
+    .ph-butterfly {
+        width: var(--ph-size, 34px);
+        height: var(--ph-size, 34px);
+        filter: drop-shadow(0 0 5px #d98cff);
+        animation: phButterflyFly 1.35s cubic-bezier(.15,.65,.35,1) both;
+    }
+    .ph-butterfly svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .ph-wing {
+        transform-box: view-box;
+        transform-origin: 16px 16px;
+        animation: phWing .19s ease-in-out infinite alternate;
+    }
+    @keyframes phWing { from { transform: scaleX(1); } to { transform: scaleX(.28); } }
+    @keyframes phButterflyFly {
+        0% { opacity: 0; transform: translate(-50%,-50%) rotate(-18deg) scale(.55); }
+        18% { opacity: .95; }
+        58% { transform: translate(calc(-50% + var(--ph-mid-x)), calc(-50% - 40px)) rotate(14deg) scale(1); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--ph-x)), calc(-50% + var(--ph-y))) rotate(var(--ph-angle)) scale(.5); }
+    }
+    .ph-sparkle {
+        color: #ffe4ff;
+        line-height: 1;
+        text-shadow: 0 0 5px #fff, 0 0 12px #cb68ff;
+        animation: phSparkleFly .72s ease-out both;
+    }
+    @keyframes phSparkleFly {
+        0% { opacity: 0; transform: translate(-50%,-50%) scale(.35); }
+        20% { opacity: .95; }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--ph-x)), calc(-50% + var(--ph-y))) rotate(65deg) scale(.15); }
+    }
+
+    /* Rank Up: ใช้สี --rank-color เดิมและไม่ทับแอนิเมชันการ์ด/ลูกศร */
+    .ph-energy {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--ph-energy-color, #d58aff);
+        box-shadow: 0 0 8px #fff, 0 0 17px currentColor, 0 0 30px currentColor;
+        animation: phEnergyFly .48s cubic-bezier(.3,.15,.65,.9) both;
+    }
+    @keyframes phEnergyFly {
+        0% { opacity: 0; transform: translate(-50%,-50%) scale(.4); }
+        20%, 75% { opacity: 1; }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--ph-x)), calc(-50% + var(--ph-y))) scale(1.4); }
+    }
+    .rank-visual.ph-rank-incoming { animation: phRankArrival .55s ease-out both; }
+    @keyframes phRankArrival {
+        0%, 100% { transform: scale(1); }
+        45% { transform: scale(1.075); filter: brightness(1.22); }
+    }
+
+    /* Animated Price: เก็บ #total-price เป็นราคาจริงตลอดเวลา
+       สำเนาเพื่อแสดงแอนิเมชันเท่านั้น ไม่เปลี่ยนข้อความต้นฉบับ */
+    .ph-price-wrap { position: relative; min-width: 0; }
+    .ph-price-wrap.ph-running #total-price { opacity: 0; }
+    .ph-price-visual {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        font-family: 'Orbitron', 'Kanit', sans-serif;
+        font-size: clamp(26px, 7vw, 50px);
+        font-weight: 900;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
+        text-align: inherit;
+        color: var(--light-purple, #e9c8ff);
+        background: linear-gradient(180deg, #fff 0%, #f3e0ff 35%, #d18bff 65%, #8735ca 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 12px #b13bff55);
+    }
+    .ph-price-wrap.ph-price-glow { animation: phPriceGlow .68s ease-out; }
+    @keyframes phPriceGlow {
+        0%, 100% { filter: none; }
+        45% { filter: drop-shadow(0 0 15px #d55cff88); }
+    }
+    @media (max-width: 600px) {
+        .ph-butterfly { filter: none; }
+        .ph-sparkle { text-shadow: 0 0 5px #cb68ff; }
+        .ph-energy { width: 9px; height: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #phatchuu-fx { display: none !important; }
+        .ph-rank-incoming, .ph-price-glow { animation: none !important; }
+        .ph-price-wrap.ph-running #total-price { opacity: 1; }
+        .ph-price-visual { display: none !important; }
+    }
+</style>
+
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         12. WELCOME POPUP
+    ========================================== -->
+
+    <dialog
+        id="welcome-popup"
+        class="welcome-popup"
+        aria-labelledby="welcome-title"
+    >
+
+        <!-- Smoke ภายใน Popup -->
+
+        <div
+            class="mystic-smoke smoke-popup"
+            aria-hidden="true"
+        ></div>
+
+
+        <!-- ประกายตกแต่ง -->
+
+        <div
+            class="welcome-decoration"
+            aria-hidden="true"
+        >
+            ✧ ━━━━━ ✦ ━━━━━ ✧
+        </div>
+
+
+        <!-- โลโก้ร้านภายใน Popup -->
+
+        <img
+            src="./logo.png"
+            class="welcome-logo"
+            alt="Boost Rank Valorant by Phatchuu"
+            width="1774"
+            height="887"
+            decoding="async"
+            onerror="this.hidden=true"
+        >
+
+
+        <!-- หัวข้อ Popup -->
+
+        <h2
+            id="welcome-title"
+            class="welcome-title"
+        >
+            เพื่อประสบการณ์ที่ดีที่สุด
+        </h2>
+
+
+        <!-- 13. ข้อความแนะนำเบราว์เซอร์ -->
+
+        <p class="browser-recommendation">
+
+            แนะนำให้เปิดลิงก์ผ่าน
+
+            <strong class="browser-highlight">
+                Safari หรือ Chrome
+            </strong>
+
+        </p>
+
+
+        <!-- 14. รูปประกอบ Safari และ Chrome -->
+
+        <div class="browser-display">
+
+            <!-- Safari -->
+
+            <div class="browser-display-item">
+
+                <img
+                    src="./Safari.png"
+                    class="browser-display-logo safari-display"
+                    alt="Safari"
+                    width="56"
+                    height="56"
+                    decoding="async"
+                    onerror="this.hidden=true"
+                >
+
+                <strong>SAFARI</strong>
+
+            </div>
+
+
+            <!-- Chrome -->
+
+            <div class="browser-display-item">
+
+                <img
+                    src="./Chrome.png"
+                    class="browser-display-logo chrome-display"
+                    alt="Google Chrome"
+                    width="56"
+                    height="56"
+                    decoding="async"
+                    onerror="this.hidden=true"
+                >
+
+                <strong>CHROME</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- 15. ปุ่มคัดลอกลิงก์เว็บไซต์ -->
+
+        <button
+            type="button"
+            id="welcome-copy"
+            class="welcome-copy"
+        >
+            คัดลอกลิงก์เว็บไซต์
+        </button>
+
+
+        <!-- สถานะการคัดลอก -->
+
+        <p
+            id="welcome-status"
+            class="welcome-status"
+            aria-live="polite"
+        ></p>
+
+
+        <!-- ลิงก์สำรองเมื่อคัดลอกไม่ได้ -->
+
+        <input
+            id="welcome-url"
+            class="welcome-url"
+            type="text"
+            value="https://boostrankvlr.github.io/store"
+            aria-label="ลิงก์เว็บไซต์ร้าน"
+            readonly
+            hidden
+        >
+
+
+        <!-- 16. ปุ่มเข้าสู่หน้าคำนวณราคา -->
+
+        <button
+            type="button"
+            id="welcome-enter"
+            class="welcome-enter"
+        >
+            เข้าสู่หน้าคำนวณราคา ➜
+        </button>
+
+        <p class="welcome-note">
+            สามารถใช้งานผ่านเบราว์เซอร์ปัจจุบันต่อได้
+        </p>
+
+        <div class="welcome-footer">
+            ✦ ยิ่งบูสเยอะ ยิ่งคุ้ม ✦
+        </div>
+
+    </dialog>
+
+
+    <!-- =========================================
+         17. เอฟเฟกต์พื้นหลังและ Smoke
+    ========================================== -->
+
+    <div
+        class="ambient-light"
+        aria-hidden="true"
+    >
+
+        <div class="mystic-smoke smoke-left"></div>
+
+        <div class="mystic-smoke smoke-right"></div>
+
+    </div>
+
+
+    <!-- 18. โครงสร้างเว็บไซต์หลัก -->
+
+    <main class="container">
+
+
+        <!-- 19. โลโก้ร้าน -->
+
+        <header class="header">
+
+            <h1
+                id="shop-name"
+                class="shop-name"
+                hidden
+            >
+                Boost Rank Valorant by Phatchuu
+            </h1>
+
+            <img
+                src="./logo.png"
+                alt="Boost Rank Valorant by Phatchuu"
+                class="shop-logo"
+                width="1774"
+                height="887"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+                onerror="this.hidden=true; document.getElementById('shop-name').hidden=false"
+            >
+
+        </header>
+
+
+        <!-- 20. ระบบคำนวณราคาบูสแรงค์ -->
+
+        <section
+            class="calculator"
+            aria-labelledby="calculator-title"
+        >
+
+            <h2
+                id="calculator-title"
+                class="section-title"
+            >
+                RANK CALCULATOR
+            </h2>
+
+            <p class="subtitle">
+                เลือกแรงค์เพื่อคำนวณราคาบูส
+            </p>
+
+
+            <div class="rank-selection">
+
+
+                <!-- 21. แรงค์ปัจจุบัน -->
+
+                <div
+                    class="rank-card"
+                    id="current-card"
+                >
+
+                    <label for="current-rank">
+                        แรงค์ปัจจุบัน
+                    </label>
+
+                    <div class="rank-visual">
+
+                        <img
+                            src="./Iron.png"
+                            id="current-icon"
+                            class="rank-icon"
+                            alt="Iron 1"
+                            width="170"
+                            height="170"
+                            loading="eager"
+                            decoding="async"
+                        >
+
+                        <span
+                            id="current-fallback"
+                            class="rank-fallback"
+                            hidden
+                        >
+                            IRON
+                        </span>
+
+                    </div>
+
+                    <h3 id="current-name">
+                        IRON 1
+                    </h3>
+
+                    <select
+                        id="current-rank"
+                        disabled
+                    >
+                        <option value="">
+                            เลือกแรงค์
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <!-- ลูกศรตรงกลาง -->
+
+                <div
+                    class="arrow"
+                    aria-hidden="true"
+                >
+                    ➜
+                </div>
+
+
+                <!-- 22. แรงค์ที่ต้องการ -->
+
+                <div
+                    class="rank-card"
+                    id="target-card"
+                >
+
+                    <label for="target-rank">
+                        แรงค์ที่ต้องการ
+                    </label>
+
+                    <div class="rank-visual">
+
+                        <img
+                            src="./Iron.png"
+                            id="target-icon"
+                            class="rank-icon"
+                            alt="Iron 2"
+                            width="170"
+                            height="170"
+                            loading="eager"
+                            decoding="async"
+                        >
+
+                        <span
+                            id="target-fallback"
+                            class="rank-fallback"
+                            hidden
+                        >
+                            IRON
+                        </span>
+
+                    </div>
+
+                    <h3 id="target-name">
+                        IRON 2
+                    </h3>
+
+                    <select
+                        id="target-rank"
+                        disabled
+                    >
+                        <option value="">
+                            เลือกแรงค์
+                        </option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- 23. รายละเอียดราคาต่อขั้น -->
+
+            <section
+                class="price-details"
+                aria-labelledby="price-details-title"
+            >
+
+                <div class="details-heading">
+
+                    <h3 id="price-details-title">
+                        รายละเอียดราคา
+                    </h3>
+
+                    <span id="step-count">
+                        0 ขั้น
+                    </span>
+
+                </div>
+
+
+                <!-- ราคาต่อขั้นจาก JavaScript -->
+
+                <div id="price-list"></div>
+
+
+                <!-- 24. งานเร่ง +20% -->
+
+                <label
+                    class="urgent-option"
+                    for="urgent-service"
+                >
+
+                    <input
+                        type="checkbox"
+                        id="urgent-service"
+                    >
+
+                    <span class="urgent-text">
+
+                        ⚡ งานเร่ง / ลัดคิว
+
+                        <small>
+                            เพิ่มค่าบริการ 20%
+                        </small>
+
+                    </span>
+
+                    <span class="urgent-badge">
+                        +20%
+                    </span>
+
+                </label>
+
+
+                <!-- แสดงค่าบริการงานเร่ง -->
+
+                <div
+                    id="urgent-fee-row"
+                    class="urgent-fee-row"
+                    hidden
+                >
+
+                    <span>
+                        ค่าบริการงานเร่ง
+                    </span>
+
+                    <span id="urgent-fee">
+                        ฿0
+                    </span>
+
+                </div>
+
+
+                <!-- 25. ราคารวมทั้งหมด -->
+
+                <div class="total-section">
+
+                    <p>
+                        ราคารวมทั้งหมด
+                    </p>
+
+                    <div
+                        id="total-price"
+                        aria-live="polite"
+                        aria-atomic="true"
+                    >
+                        ฿0
+                    </div>
+
+                </div>
+
+
+                <!-- 26. โปรโมชั่น Gothic Crystal -->
+
+                <div class="promotion-banner">
+
+                    <span
+                        class="banner-sparkle left"
+                        aria-hidden="true"
+                    >
+                        ✧
+                    </span>
+
+                    <div class="promotion-content">
+
+                        <div class="promotion-headline">
+
+                            <span
+                                id="discount-message"
+                                class="discount-message"
+                            >
+                                ยิ่งบูสเยอะ
+                            </span>
+
+                            <span class="promotion-highlight">
+                                ยิ่งคุ้ม
+                            </span>
+
+                        </div>
+
+                        <small class="promotion-subtitle">
+                            บูสหลายขั้นมีส่วนลดให้
+                        </small>
+
+                    </div>
+
+                    <span
+                        class="banner-sparkle right"
+                        aria-hidden="true"
+                    >
+                        ✧
+                    </span>
+
+                </div>
+
+
+                <!-- 27. การันตีทีมงาน Radiant -->
+
+                <div class="radiant-guarantee">
+
+                    <img
+                        src="./Radiant.png"
+                        class="radiant-badge"
+                        alt="Radiant"
+                        width="110"
+                        height="110"
+                        loading="lazy"
+                        fetchpriority="low"
+                        decoding="async"
+                        onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='true';this.src='./Radaint.png';}else{this.hidden=true;}"
+                    >
+
+                    <div class="guarantee-content">
+
+                        <span class="guarantee-title">
+                            การันตีเล่นโดยทีมงาน
+                        </span>
+
+                        <span class="radiant-title">
+                            RADIANT
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 28. ติดต่อร้านผ่าน Discord -->
+
+            <a
+                id="contact-button"
+                href="https://discord.gg/twYHKVTC"
+                class="contact-button"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <img
+                    src="./discord.png"
+                    class="discord-icon"
+                    alt=""
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    onerror="this.hidden=true"
+                >
+
+                <span class="contact-text">
+
+                    <span>
+                        ติดต่อบูสแรงค์ทางดิสคอร์ด
+                    </span>
+
+                    <small>
+                        CONTACT US ON DISCORD
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <!-- 29. ซ่อนข้อความ ELO
+                 เก็บ ID ไว้เพื่อให้ JavaScript ทำงานได้ -->
+
+            <p
+                id="notice"
+                class="notice"
+                hidden
+            >
+                กรณี ELO ไม่ดี แพ้มาเยอะ
+                ชนะได้แต้มน้อย แพ้เสียแต้มเยอะ
+                อาจมีส่วนต่างเล็กน้อย
+                และใช้เวลานานขึ้น
+            </p>
+
+        </section>
+
+
+        <!-- 30. ส่วนท้ายเว็บไซต์ -->
+
+        <footer>
+            © Boost Rank Valorant by Phatchuu
+        </footer>
+
+    </main>
+
+
+    <!-- แจ้งเตือนกรณีปิด JavaScript -->
+
+    <noscript>
+        กรุณาเปิดใช้งาน JavaScript
+        เพื่อใช้ระบบคำนวณราคาบูสแรงค์
+    </noscript>
+
+
+
+
+
+
+
+<!-- 32. ระบบเอฟเฟกต์แยกจาก script.js เดิม -->
+<div id="phatchuu-fx" aria-hidden="true"></div>
+<script>
+(function () {
+    "use strict";
+    if (window.__phatchuuEffectsLoaded) return;
+    window.__phatchuuEffectsLoaded = true;
+
+    function initializeEffects() {
+        const $ = id => document.getElementById(id);
+        const fx = $("phatchuu-fx");
+        const popup = $("welcome-popup");
+        const current = $("current-rank");
+        const target = $("target-rank");
+        const price = $("total-price");
+        const sourceVisual = document.querySelector("#current-card .rank-visual");
+        const targetVisual = document.querySelector("#target-card .rank-visual");
+        if (!fx || !current || !target || !price) return;
+
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+        const coarse = matchMedia("(pointer: coarse)");
+        const mobile = () => coarse.matches || innerWidth <= 600;
+        const connection = navigator.connection;
+        const allowed = () => !(connection && connection.saveData) && !reduce.matches && !document.hidden && !(popup && popup.open);
+        const random = (a, b) => a + Math.random() * (b - a);
+        const palette = ["#f2b5ff", "#d4a0ff", "#ff9edb", "#bc94ff"];
+        const choose = a => a[Math.floor(Math.random() * a.length)];
+        const px = n => n + "px";
+
+        /* จำกัดอนุภาคและลบอัตโนมัติ ไม่สะสมในหน่วยความจำ */
+        function particle(kind, x, y, lifetime) {
+            if (!allowed()) return null;
+            const cap = mobile() ? 8 : 16;
+            if (fx.childElementCount >= cap) return null;
+            const el = document.createElement("div");
+            el.className = kind;
+            el.style.left = px(x);
+            el.style.top = px(y);
+            fx.appendChild(el);
+            const timer = setTimeout(() => el.remove(), lifetime);
+            el.addEventListener("animationend", event => {
+                if (event.target !== el) return;
+                clearTimeout(timer);
+                el.remove();
+            });
+            return el;
+        }
+
+        /* 01 — ผีเสื้อสีม่วงชมพู ใช้รูปทรงจาก SVG ในโค้ดเดิม */
+        function butterfly(x, y) {
+            const el = particle("ph-butterfly", x, y, 1500);
+            if (!el) return;
+            const dx = random(-62, 62);
+            el.style.setProperty("--ph-x", px(dx));
+            el.style.setProperty("--ph-mid-x", px(-dx * .35));
+            el.style.setProperty("--ph-y", px(random(-105, -55)));
+            el.style.setProperty("--ph-angle", random(-30, 30) + "deg");
+            el.style.setProperty("--ph-size", px(mobile() ? random(21, 28) : random(27, 37)));
+            const color = choose(palette);
+            el.innerHTML = `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <g class="ph-wing" fill="${color}" stroke="#ffe3ff" stroke-width=".55">
+                    <path d="M16 16 C9 1 1 0 2 10 C3 17 10 19 16 16Z"/>
+                    <path d="M16 16 C2 14 3 30 11 27 C15 24 16 19 16 16Z"/>
+                    <path d="M16 16 C23 1 31 0 30 10 C29 17 22 19 16 16Z"/>
+                    <path d="M16 16 C30 14 29 30 21 27 C17 24 16 19 16 16Z"/>
+                    <path d="M16 16 Q8 8 5 7 M16 16 Q24 8 27 7 M16 16 Q10 23 9 25 M16 16 Q22 23 23 25" fill="none" stroke="#fff0ff" opacity=".72"/>
+                </g>
+                <path d="M16 10 L16 23 M16 11 Q13 5 11 6 M16 11 Q19 5 21 6" fill="none" stroke="#fff0ff" stroke-width="1.1" stroke-linecap="round"/>
+            </svg>`;
+        }
+        function sparkle(x, y) {
+            const el = particle("ph-sparkle", x, y, 850);
+            if (!el) return;
+            el.textContent = Math.random() < .5 ? "✦" : "✧";
+            el.style.fontSize = px(random(8, 14));
+            el.style.setProperty("--ph-x", px(random(-42, 42)));
+            el.style.setProperty("--ph-y", px(random(-55, 24)));
+        }
+        function burst(x, y, count) {
+            butterfly(x, y);
+            for (let i = 0; i < count; i++) sparkle(x + random(-9, 9), y + random(-9, 9));
+        }
+
+        /* เมาส์: จำกัดความถี่และระยะ / มือถือ: สร้างเมื่อแตะโดยไม่ขัดการเลื่อน */
+        let lastTime = -Infinity, lastX = -1000, lastY = -1000;
+        let lastTap = -Infinity;
+        document.addEventListener("pointermove", event => {
+            if (event.pointerType !== "mouse" || !allowed()) return;
+            const now = performance.now();
+            if (now - lastTime < 260 || Math.hypot(event.clientX - lastX, event.clientY - lastY) < 32) return;
+            lastTime = now;
+            lastX = event.clientX;
+            lastY = event.clientY;
+            butterfly(lastX, lastY);
+            sparkle(lastX, lastY);
+        }, { passive: true });
+        document.addEventListener("pointerdown", event => {
+            if (!allowed() || event.button !== 0 || !event.isPrimary) return;
+            const now = performance.now();
+            if (now - lastTap < 220) return;
+            lastTap = now;
+            burst(event.clientX, event.clientY, mobile() ? 2 : 3);
+        }, { passive: true });
+
+        /* 02 — Rank Up: ตรวจลำดับแรงค์จริงก่อนส่งพลัง */
+        const rankOrder = ["Iron","Bronze","Silver","Gold","Platinum","Diamond","Ascendant","Immortal"]
+            .flatMap(tier => [1,2,3].map(n => tier + " " + n)).concat("Radiant");
+        let rankTimer = 0, arrivalTimer = 0, energy = null;
+        function stopRankEffect() {
+            clearTimeout(rankTimer);
+            clearTimeout(arrivalTimer);
+            if (energy) energy.remove();
+            energy = null;
+            if (targetVisual) targetVisual.classList.remove("ph-rank-incoming");
+        }
+        function center(el) {
+            const box = el.getBoundingClientRect();
+            return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+        }
+        function inView(p) {
+            return p.x >= 0 && p.x <= innerWidth && p.y >= 0 && p.y <= innerHeight;
+        }
+        function playRankUp() {
+            if (!allowed() || !sourceVisual || !targetVisual || current.disabled || target.disabled) return;
+            const a = rankOrder.indexOf(current.value);
+            const b = rankOrder.indexOf(target.value);
+            if (a < 0 || b <= a) return;
+            const start = center(sourceVisual), end = center(targetVisual);
+            if (!inView(start) || !inView(end)) return;
+            energy = particle("ph-energy", start.x, start.y, 600);
+            if (energy) {
+                energy.style.setProperty("--ph-x", px(end.x - start.x));
+                energy.style.setProperty("--ph-y", px(end.y - start.y));
+                energy.style.setProperty("--ph-energy-color",
+                    getComputedStyle($("target-card")).getPropertyValue("--rank-color").trim() || "#d58aff");
+            }
+            arrivalTimer = setTimeout(() => {
+                if (!allowed()) return;
+                targetVisual.classList.remove("ph-rank-incoming");
+                void targetVisual.offsetWidth;
+                targetVisual.classList.add("ph-rank-incoming");
+                const point = center(targetVisual);
+                if (inView(point)) burst(point.x, point.y, mobile() ? 2 : 4);
+            }, 420);
+        }
+        function scheduleRankUp() {
+            stopRankEffect();
+            rankTimer = setTimeout(playRankUp, 65);
+        }
+        current.addEventListener("change", scheduleRankUp);
+        target.addEventListener("change", scheduleRankUp);
+        window.addEventListener("scroll", stopRankEffect, { passive: true });
+        window.addEventListener("resize", stopRankEffect, { passive: true });
+
+        /* 03 — Animated Price: อ่านยอดที่ script.js คำนวณแล้วเท่านั้น */
+        const wrap = document.createElement("div");
+        wrap.className = "ph-price-wrap";
+        price.before(wrap);
+        wrap.appendChild(price);
+        const visual = document.createElement("div");
+        visual.className = "ph-price-visual";
+        visual.setAttribute("aria-hidden", "true");
+        visual.hidden = true;
+        wrap.appendChild(visual);
+
+        function parsePrice(text) {
+            const match = text.trim().match(/^฿\s*(\d[\d,]*(?:\.\d{1,2})?)$/);
+            if (!match) return null;
+            const n = Number(match[1].replace(/,/g, ""));
+            return Number.isFinite(n) ? n : null;
+        }
+        const priceFormatter = new Intl.NumberFormat("th-TH", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2
+        });
+        const formatPrice = number => "฿" + priceFormatter.format(number);
+        let lastText = price.textContent.trim();
+        let displayed = parsePrice(lastText);
+        let frame = 0;
+        function finishPrice() {
+            cancelAnimationFrame(frame);
+            frame = 0;
+            lastText = price.textContent.trim();
+            displayed = parsePrice(lastText);
+            wrap.classList.remove("ph-running");
+            visual.hidden = true;
+        }
+        function animatePrice() {
+            const actual = price.textContent.trim();
+            if (actual === lastText) return;
+            const previous = displayed;
+            lastText = actual;
+            cancelAnimationFrame(frame);
+            const next = parsePrice(actual);
+            /* Radiant, ไม่มีราคา, ลดการเคลื่อนไหว: แสดงต้นฉบับทันที */
+            if (!allowed() || next === null || previous === null || previous === next) {
+                finishPrice();
+                return;
+            }
+            visual.textContent = formatPrice(previous);
+            visual.hidden = false;
+            wrap.classList.add("ph-running");
+            wrap.classList.remove("ph-price-glow");
+            void wrap.offsetWidth;
+            wrap.classList.add("ph-price-glow");
+            const startTime = performance.now();
+            const duration = mobile() ? 320 : 480;
+            let lastPaint = -Infinity;
+            const precision = actual.includes(".") ? 100 : 1;
+            function tick(now) {
+                if (!allowed()) { finishPrice(); return; }
+                const t = Math.min(1, Math.max(0, (now - startTime) / duration));
+                displayed = previous + (next - previous) * (1 - Math.pow(1 - t, 3));
+                if (t >= 1) { finishPrice(); return; }
+                if (now - lastPaint >= 32) {
+                    visual.textContent = formatPrice(Math.round(displayed * precision) / precision);
+                    lastPaint = now;
+                }
+                frame = requestAnimationFrame(tick);
+            }
+            frame = requestAnimationFrame(tick);
+        }
+        new MutationObserver(animatePrice).observe(price, {
+            childList: true, characterData: true, subtree: true
+        });
+
+        /* คืนค่าราคาจริงและล้างเอฟเฟกต์เมื่อออกจากหน้า */
+        function resetEffects() {
+            stopRankEffect();
+            finishPrice();
+            fx.replaceChildren();
+        }
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) resetEffects();
+        });
+        if (reduce.addEventListener) reduce.addEventListener("change", resetEffects);
+        else if (reduce.addListener) reduce.addListener(resetEffects);
+        window.addEventListener("pagehide", resetEffects);
+    }
+
+    /* รอ script.js ที่ใช้ defer ให้ทำงานและติด event เดิมก่อน */
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeEffects, { once: true });
+    } else {
+        initializeEffects();
+    }
+})();
+</script>
+<!-- END PHATCHUU PREMIUM EFFECTS -->
+
+</body>
+
+</html>
